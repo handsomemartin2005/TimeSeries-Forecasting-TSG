@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100">
+<rect width="1800" height="1100" fill="white"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#5e6670"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#1f2937} .small{font-size:12px}.mid{font-size:14px}.title{font-size:18px;font-weight:700}.box{stroke-width:2}.dash{stroke-dasharray:8 8}</style>
+<path d="M230,212 L470,172" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M230,378 L470,172" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M740,172 L800,172" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M1020,172 L1080,172" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M1360,172 L1420,172" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M1680,172 L330,455" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M230,212 L330,455" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M230,378 L330,455" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M230,542 L330,755" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M230,708 L330,605" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M720,455 L790,535" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M720,605 L790,535" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M720,755 L790,535" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M1180,535 L790,768" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M1180,768 L1280,525" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M1430,525 L1480,458" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M1430,525 L1480,532" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M1430,525 L1480,608" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M1710,515 L1280,765" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M1710,765 L1460,875" fill="none" stroke="#5E6670" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M1360,172 L500,960" fill="none" stroke="#5E6670" stroke-width="2" stroke-dasharray="8 8" marker-end="url(#arr)"/>
+<path d="M1710,875 L400,1045" fill="none" stroke="#5E6670" stroke-width="2" stroke-dasharray="8 8" marker-end="url(#arr)"/>
+<path d="M1400,1045 L20,475" fill="none" stroke="#5E6670" stroke-width="2" stroke-dasharray="8 8" marker-end="url(#arr)"/>
+<rect x="0.0" y="0.0" width="1800.0" height="1100.0" rx="12" fill="#FFFFFF" stroke="none" class="box"/>
+<rect x="20.0" y="80.0" width="230.0" height="790.0" rx="12" fill="#F8F9FC" stroke="#B9C2D0" class="box dash"/>
+<text x="135.0" y="102.0" text-anchor="middle" font-size="18" font-weight="700">Multi-source Inputs</text>
+<rect x="280.0" y="30.0" width="1480.0" height="270.0" rx="12" fill="#FBF9FF" stroke="#8E7CC3" class="box dash"/>
+<text x="290.0" y="52.0" text-anchor="start" font-size="18" font-weight="700">TCRG: Time-series Quality &amp; Robust Governance</text>
+<rect x="280.0" y="330.0" width="1480.0" height="570.0" rx="12" fill="#F8FBFF" stroke="#5B8FF9" class="box dash"/>
+<text x="290.0" y="352.0" text-anchor="start" font-size="18" font-weight="700">PMCF-Net: Prior-guided Multimodal Collaborative Forecasting</text>
+<rect x="500.0" y="925.0" width="700.0" height="70.0" rx="12" fill="#FFF8EE" stroke="#E7A46E" class="box"/>
+<text x="850.0" y="947.0" text-anchor="middle" font-size="18" font-weight="700">Weighted training objective</text>
+<text x="850.0" y="969.0" text-anchor="middle" font-size="18" >Σ ωn · Lpred</text>
+<rect x="400.0" y="1015.0" width="1000.0" height="60.0" rx="12" fill="#F5F5F5" stroke="#7C7C7C" class="box dash"/>
+<text x="900.0" y="1037.0" text-anchor="middle" font-size="18" font-weight="700">Application-level feedback concept</text>
+<text x="900.0" y="1059.0" text-anchor="middle" font-size="18" >Diagnosis and update; not detailed or validated in the current method</text>
+<rect x="42.0" y="100.0" width="185.0" height="30.0" rx="12" fill="none" stroke="none" class="box"/>
+<text x="134.5" y="122.0" text-anchor="middle" font-size="13" font-weight="700">Data sources</text>
+<rect x="40.0" y="145.0" width="190.0" height="135.0" rx="12" fill="#EAF2FF" stroke="#5B8FF9" class="box"/>
+<text x="135.0" y="167.0" text-anchor="middle" font-size="13" font-weight="700">Load Series</text>
+<text x="135.0" y="184.0" text-anchor="middle" font-size="13" >Residents · Agriculture · C&amp;I</text>
+<text x="135.0" y="201.0" text-anchor="middle" font-size="13" >numeric time series</text>
+<rect x="40.0" y="310.0" width="190.0" height="135.0" rx="12" fill="#EAF2FF" stroke="#5B8FF9" class="box"/>
+<text x="135.0" y="332.0" text-anchor="middle" font-size="13" font-weight="700">Meteorological Series</text>
+<text x="135.0" y="349.0" text-anchor="middle" font-size="13" >29 variables</text>
+<text x="135.0" y="366.0" text-anchor="middle" font-size="13" >numeric time series</text>
+<rect x="40.0" y="475.0" width="190.0" height="135.0" rx="12" fill="#EEF7E8" stroke="#8BB174" class="box"/>
+<text x="135.0" y="497.0" text-anchor="middle" font-size="13" font-weight="700">Weather Cloud Image</text>
+<text x="135.0" y="514.0" text-anchor="middle" font-size="13" >visual modality</text>
+<rect x="40.0" y="640.0" width="190.0" height="135.0" rx="12" fill="#F4EEFB" stroke="#8E7CC3" class="box"/>
+<text x="135.0" y="662.0" text-anchor="middle" font-size="13" font-weight="700">Event Text</text>
+<text x="135.0" y="679.0" text-anchor="middle" font-size="13" >policy · alert · activity</text>
+<text x="135.0" y="696.0" text-anchor="middle" font-size="13" >text modality</text>
+<rect x="40.0" y="795.0" width="190.0" height="55.0" rx="12" fill="none" stroke="none" class="box"/>
+<text x="135.0" y="817.0" text-anchor="middle" font-size="11" >TCRG receives numerical series only;</text>
+<text x="135.0" y="832.0" text-anchor="middle" font-size="11" >text and images bypass TCRG.</text>
+<rect x="330.0" y="75.0" width="240.0" height="25.0" rx="12" fill="none" stroke="none" class="box"/>
+<text x="340.0" y="97.0" text-anchor="start" font-size="11" >Numerical time series only</text>
+<rect x="470.0" y="120.0" width="270.0" height="105.0" rx="12" fill="#D9CCF4" stroke="#8E7CC3" class="box"/>
+<text x="605.0" y="142.0" text-anchor="middle" font-size="13" font-weight="700">Trend estimation</text>
+<text x="605.0" y="159.0" text-anchor="middle" font-size="13" >mins ‖z−s‖1 + λ‖D(2)s‖1</text>
+<text x="605.0" y="176.0" text-anchor="middle" font-size="13" >reference trend s</text>
+<rect x="800.0" y="120.0" width="220.0" height="105.0" rx="12" fill="#D9CCF4" stroke="#8E7CC3" class="box"/>
+<text x="910.0" y="142.0" text-anchor="middle" font-size="13" font-weight="700">Window scoring</text>
+<text x="910.0" y="159.0" text-anchor="middle" font-size="13" >A(xn)</text>
+<text x="910.0" y="176.0" text-anchor="middle" font-size="13" >trend deviation / quality</text>
+<rect x="1080.0" y="120.0" width="280.0" height="105.0" rx="12" fill="#D9CCF4" stroke="#8E7CC3" class="box"/>
+<text x="1220.0" y="142.0" text-anchor="middle" font-size="13" font-weight="700">Sample weight</text>
+<text x="1220.0" y="159.0" text-anchor="middle" font-size="13" >ωn = exp(−βAn)</text>
+<text x="1220.0" y="176.0" text-anchor="middle" font-size="13" >downweight anomalous windows</text>
+<rect x="1420.0" y="120.0" width="260.0" height="105.0" rx="12" fill="#F1F1F1" stroke="#7C7C7C" class="box"/>
+<text x="1550.0" y="142.0" text-anchor="middle" font-size="13" font-weight="700">Robust context</text>
+<text x="1550.0" y="159.0" text-anchor="middle" font-size="13" >trend-aware input</text>
+<text x="1550.0" y="176.0" text-anchor="middle" font-size="13" >optional auxiliary feature</text>
+<rect x="490.0" y="245.0" width="950.0" height="28.0" rx="12" fill="none" stroke="none" class="box"/>
+<text x="965.0" y="267.0" text-anchor="middle" font-size="11" font-weight="700">TCRG outputs two distinct signals: context for the encoder and ωn for weighted training.</text>
+<rect x="330.0" y="400.0" width="390.0" height="110.0" rx="12" fill="#EAF2FF" stroke="#5B8FF9" class="box"/>
+<text x="525.0" y="422.0" text-anchor="middle" font-size="13" font-weight="700">Time-series encoder</text>
+<text x="525.0" y="439.0" text-anchor="middle" font-size="13" >RevIN → Patch → Encoder</text>
+<text x="525.0" y="456.0" text-anchor="middle" font-size="13" >history + 29 meteorological variables</text>
+<rect x="330.0" y="550.0" width="390.0" height="110.0" rx="12" fill="#F4EEFB" stroke="#8E7CC3" class="box"/>
+<text x="525.0" y="572.0" text-anchor="middle" font-size="13" font-weight="700">Text encoder</text>
+<text x="525.0" y="589.0" text-anchor="middle" font-size="13" >Tokenize → BERT</text>
+<text x="525.0" y="606.0" text-anchor="middle" font-size="13" >weather / policy / event semantics</text>
+<rect x="330.0" y="700.0" width="390.0" height="110.0" rx="12" fill="#EEF7E8" stroke="#8BB174" class="box"/>
+<text x="525.0" y="722.0" text-anchor="middle" font-size="13" font-weight="700">Image encoder</text>
+<text x="525.0" y="739.0" text-anchor="middle" font-size="13" >Patch → ViT</text>
+<text x="525.0" y="756.0" text-anchor="middle" font-size="13" >cloud morphology and evolution</text>
+<rect x="790.0" y="430.0" width="390.0" height="210.0" rx="12" fill="#F4EEFB" stroke="#8E7CC3" class="box"/>
+<text x="985.0" y="452.0" text-anchor="middle" font-size="18" font-weight="700">Cross-modal fusion</text>
+<text x="985.0" y="474.0" text-anchor="middle" font-size="18" >TS as query; text/image as key-value</text>
+<text x="985.0" y="496.0" text-anchor="middle" font-size="18" >attention → residual add → FFN</text>
+<rect x="835.0" y="500.0" width="300.0" height="90.0" rx="12" fill="#FFFFFF" stroke="#8E7CC3" class="box"/>
+<text x="985.0" y="522.0" text-anchor="middle" font-size="13" font-weight="700">Q  from Htime</text>
+<text x="985.0" y="539.0" text-anchor="middle" font-size="13" >K,V  from Htext, Himg</text>
+<text x="985.0" y="556.0" text-anchor="middle" font-size="13" >Attn  → Hfuse</text>
+<rect x="790.0" y="700.0" width="390.0" height="135.0" rx="12" fill="#EEF7E8" stroke="#8BB174" class="box"/>
+<text x="985.0" y="722.0" text-anchor="middle" font-size="18" font-weight="700">Prior-guided prototype module</text>
+<text x="985.0" y="744.0" text-anchor="middle" font-size="18" >Prototype bank P → similarity weights → z</text>
+<text x="985.0" y="766.0" text-anchor="middle" font-size="18" >historical pattern prior</text>
+<rect x="835.0" y="753.0" width="300.0" height="55.0" rx="12" fill="#FFFFFF" stroke="#8BB174" class="box"/>
+<text x="985.0" y="775.0" text-anchor="middle" font-size="13" >P1 · P2 · … · PM</text>
+<text x="985.0" y="792.0" text-anchor="middle" font-size="13" >am ∝ exp(sim(h, pm))</text>
+<rect x="1280.0" y="450.0" width="150.0" height="150.0" rx="12" fill="#EAF2FF" stroke="#5B8FF9" class="box"/>
+<text x="1355.0" y="472.0" text-anchor="middle" font-size="13" font-weight="700">Shared representation</text>
+<text x="1355.0" y="489.0" text-anchor="middle" font-size="13" >z</text>
+<rect x="1460.0" y="370.0" width="250.0" height="290.0" rx="12" fill="#FFF8F1" stroke="#E7A46E" class="box"/>
+<text x="1585.0" y="392.0" text-anchor="middle" font-size="13" font-weight="700">Industry-specific output heads</text>
+<text x="1585.0" y="409.0" text-anchor="middle" font-size="13" >architecture; reported experiments are target-wise</text>
+<rect x="1480.0" y="430.0" width="210.0" height="55.0" rx="12" fill="#F4EEFB" stroke="#8E7CC3" class="box"/>
+<text x="1585.0" y="452.0" text-anchor="middle" font-size="13" font-weight="700">Residents head</text>
+<rect x="1480.0" y="505.0" width="210.0" height="55.0" rx="12" fill="#EEF7E8" stroke="#8BB174" class="box"/>
+<text x="1585.0" y="527.0" text-anchor="middle" font-size="13" font-weight="700">Agriculture head</text>
+<rect x="1480.0" y="580.0" width="210.0" height="55.0" rx="12" fill="#FFF1E7" stroke="#E7A46E" class="box"/>
+<text x="1585.0" y="602.0" text-anchor="middle" font-size="13" font-weight="700">C&amp;I head</text>
+<rect x="1280.0" y="700.0" width="430.0" height="130.0" rx="12" fill="#FFF1E7" stroke="#E7A46E" class="box"/>
+<text x="1495.0" y="722.0" text-anchor="middle" font-size="13" font-weight="700">Residual correction head</text>
+<text x="1495.0" y="739.0" text-anchor="middle" font-size="13" >base output + lagged value + window statistics + calendar + recent deviation</text>
+<text x="1495.0" y="756.0" text-anchor="middle" font-size="13" >MLP → Δŷ → final ŷ</text>
+<rect x="1460.0" y="850.0" width="250.0" height="50.0" rx="12" fill="#FFF8F1" stroke="#E7A46E" class="box"/>
+<text x="1585.0" y="872.0" text-anchor="middle" font-size="13" font-weight="700">Final prediction ŷ</text>
+<text x="1585.0" y="889.0" text-anchor="middle" font-size="13" >Residents · Agriculture · C&amp;I</text>
+<rect x="520.0" y="970.0" width="660.0" height="22.0" rx="12" fill="none" stroke="none" class="box"/>
+<text x="850.0" y="992.0" text-anchor="middle" font-size="11" >Weights act on the training loss; they do not replace the observed series.</text>
+<rect x="1070.0" y="880.0" width="160.0" height="25.0" rx="12" fill="none" stroke="none" class="box"/>
+<text x="1150.0" y="902.0" text-anchor="middle" font-size="11" >training control</text>
+<rect x="265.0" y="760.0" width="190.0" height="24.0" rx="12" fill="none" stroke="none" class="box"/>
+<text x="360.0" y="782.0" text-anchor="middle" font-size="11" >external modalities bypass TCRG</text>
+<rect x="1320.0" y="615.0" width="140.0" height="22.0" rx="12" fill="none" stroke="none" class="box"/>
+<text x="1390.0" y="637.0" text-anchor="middle" font-size="11" >shared architecture</text>
+<rect x="300.0" y="5.0" width="600.0" height="25.0" rx="12" fill="none" stroke="none" class="box"/>
+<text x="310.0" y="27.0" text-anchor="start" font-size="18" font-weight="700">RMPF-Orion method overview</text>
+</svg>

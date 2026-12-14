@@ -1,0 +1,484 @@
+%% 
+%% Copyright 2007-2024 Elsevier Ltd
+%% 
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for Elsevier's document class `elsarticle'
+%% with harvard style bibliographic references
+
+\documentclass[final,5p,times,twocolumn,authoryear]{elsarticle}
+
+\usepackage[UTF8]{ctex} % 必须放在导言区，且在其他中文相关宏包之前
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times,authoryear]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn,authoryear]{elsarticle}
+%% \documentclass[final,3p,times,authoryear]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn,authoryear]{elsarticle}
+%% \documentclass[final,5p,times,authoryear]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn,authoryear]{elsarticle}
+
+%% For including figures, graphicx.sty has been loaded in
+%% elsarticle.cls. If you prefer to use the old commands
+%% please give \usepackage{epsfig}
+
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+%% The amsmath package provides various useful equation environments.
+\usepackage{amsmath}
+%% The amsthm package provides extended theorem environments
+%% \usepackage{amsthm}
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers.
+%% \usepackage{lineno}
+
+\journal{Nuclear Physics B}
+
+\begin{document}
+
+\begin{frontmatter}
+
+%% Title, authors and addresses
+
+%% use the tnoteref command within \title for footnotes;
+%% use the tnotetext command for theassociated footnote;
+%% use the fnref command within \author or \affiliation for footnotes;
+%% use the fntext command for theassociated footnote;
+%% use the corref command within \author for corresponding author footnotes;
+%% use the cortext command for theassociated footnote;
+%% use the ead command for the email address,
+%% and the form \ead[url] for the home page:
+%% \title{Title\tnoteref{label1}}
+%% \tnotetext[label1]{}
+%% \author{Name\corref{cor1}\fnref{label2}}
+%% \ead{email address}
+%% \ead[url]{home page}
+%% \fntext[label2]{}
+%% \cortext[cor1]{}
+%% \affiliation{organization={},
+%%            addressline={}, 
+%%            city={},
+%%            postcode={}, 
+%%            state={},
+%%            country={}}
+%% \fntext[label3]{}
+
+\title{} %% Article title
+
+%% use optional labels to link authors explicitly to addresses:
+%% \author[label1,label2]{}
+%% \affiliation[label1]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%%
+%% \affiliation[label2]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+
+\author{} %% Author name
+
+%% Author affiliation
+\affiliation{organization={},%Department and Organization
+            addressline={}, 
+            city={},
+            postcode={}, 
+            state={},
+            country={}}
+
+%% Abstract
+\begin{abstract}
+%% Text of abstract
+随着电力市场化改革的推进，代理购电机制逐渐成为保障中小用户电力供应和电力市场稳定运行的重要方式，因此对代理购电负荷进行准确预测具有重要意义。然而，代理购电负荷同时受到历史用电行为、气象变化及外部事件等多源因素影响，且原始数据中普遍存在缺失异常、恒值污染与随机噪声，使得传统单一时间序列方法难以兼顾预测精度与稳定性。为此，本文提出鲁棒多模态协同预测框架RMPF-Orion。该框架首先通过趋势一致性鲁棒治理模块TCRG提升数据质量，其次构建先验引导多模态协同预测网络PMCF-Net，实现时间序列、气象云图与文本事件信息的协同建模，并结合AFO自适应反馈优化机制 进行预测结果优化。基于居民、农业和代理工商业负荷数据的实验表明，所提方法在MAE、RMSE和MAPE指标上均优于对比模型，三行业平均指标分别达到71.26、107.29和10.95，显著提升了代理购电负荷预测的精度与稳定性。
+\end{abstract}
+
+%%Graphical abstract
+\begin{graphicalabstract}
+%\includegraphics{grabs}
+\end{graphicalabstract}
+
+%%Research highlights
+\begin{highlights}
+\item Research highlight 1
+\item Research highlight 2
+\end{highlights}
+
+%% Keywords
+\begin{keyword}
+%% keywords here, in the form: keyword \sep keyword
+代理购电；负荷预测；多模态融合；多智能体；可解释性
+%% PACS codes here, in the form: \PACS code \sep code
+
+%% MSC codes here, in the form: \MSC code \sep code
+%% or \MSC[2008] code \sep code (2000 is the default)
+
+\end{keyword}
+
+\end{frontmatter}
+
+%% Add \usepackage{lineno} before \begin{document} and uncomment 
+%% following line to enable line numbers
+%% \linenumbers
+
+%% main text
+%%
+
+%% Use \section commands to start a section
+\section{引言}
+\label{sec1}
+%% Labels are used to cross-reference an item using \ref command.
+
+
+%% Use \subsection commands to start a subsection.
+\subsection{研究背景与意义}
+\label{subsec1}
+
+随着人工智能技术与物联网应用的快速发展，海量时间序列数据不断产生，对其进行有效挖掘与分析已成为学术界和工业界的重要研究方向[9]。时间序列预测在能源管理、交通调度和气象分析等领域具有广泛应用价值[23]。准确的时间序列预测不仅能够为系统调度与经济决策提供科学的参考依据[21]，同时对于保障系统的安全稳定运行至关重要[13]。然而，在真实应用场景中，由于气象变化、突发事件等多种外部因素的影响[32]，时间序列数据通常表现出明显的非平稳性、非线性和随机性特征[12]。
+面对上述复杂的数据特性，现有时间序列预测方法在实际应用中仍然存在一些挑战，主要体现在以下两个方面：
+其一，现有模型在多模态信息利用方面仍存在一定局限，难以实现良好的跨领域泛化[31]。目前，大多数时间序列预测模型主要依赖数值型数据进行建模[15]，对文本信息（如天气预警或事故报告）中所包含的领域知识利用不足[8]。此外，通过将时间序列转换为图像形式所得到的结构信息中往往蕴含丰富的几何特征与周期模式[30]，但现有方法对这类视觉信息的利用仍然较为有限[17]。如果无法有效融合文本和图像等多模态信息，预测模型在面对新的应用场景或缺乏目标域数据时，其泛化能力可能受到限制。
+其二，真实场景中的数据采集过程容易受到噪声或异常值的影响，而现有模型在处理受污染数据时的鲁棒性仍然有限[29]。许多深度学习预测模型（如常规的LSTM[19]与Transformer架构[34]）通常假设训练数据相对干净且不存在明显异常[2]。常见的“异常检测—数据插补—模型训练”预处理流程通常对检测阈值较为敏感[10]，并且简单的插补方法可能破坏时间序列的原始结构。
+综上所述，为了缓解单一数值模态建模的局限性，并提高模型在受污染数据环境下的鲁棒性，有必要探索一种能够融合多模态信息并具备抗噪能力的时间序列预测框架。
+
+%% Use \subsubsection, \paragraph, \subparagraph commands to 
+%% start 3rd, 4th and 5th level sections.
+%% Refer following link for more details.
+%% https://en.wikibooks.org/wiki/LaTeX/Document_Structure#Sectioning_commands
+
+\subsection{相关工作}
+\subsubsection{鲁棒时间序列预测方法}
+%% Inline mathematics is tagged between $ symbols.
+时间序列预测在实际应用中常面临数据污染问题，早期的鲁棒预测研究主要集中在应对输入扰动或非平稳时间序列的分布偏移，通过不同的过滤或损失函数来实现抗噪任务。
+针对时间序列中存在异常值且传统模型易受噪声干扰的问题，Connor[3]等人提出了基于循环神经网络的鲁棒预测框架，用“检测-插补-重训练”流水线模式的方法，实现了对异常序列初步过滤与预测的效果。针对风电功率预测等任务中数据不确定性导致模型泛化能力差的问题，Wang[22]等人提出了自适应鲁棒多核回归模型，用概率预测与确定性回归相结合的方法，实现了有效应对数据波动并显著提升预测可靠性的效果。针对时间序列中存在非高斯噪声与离群点的问题，Duan[5]等人提出了基于相关熵LSTM的混合预测框架，用最大相关性准则替代传统均方误差的方法，实现了有效抑制异常值干扰并提高预测精度的效果。针对时间序列预测中输入特征和预测目标双端同时存在异常的问题，Cheng[2]等人提出了TCRG算法，用计算输入序列与趋势的方差来评估异常分数并结合鲁棒损失的方法，在双端异常干扰下保持极高预测精度的效果。
+综上，传统的“检测-插补”方法容易引入二次噪声并破坏时间序列的连续性，而以TCRG为代表的最新鲁棒方法虽然在抗噪方面具备严格的数学基础，但其局限于单模态时间序列，无法利用外部领域知识来指导复杂场景下的预测。
+
+\subsubsection{基于深度学习的单模态时间序列模型}
+随着深度学习技术的快速发展，卷积神经网络（CNN）[11]与Transformer[20]架构已成为时间序列预测领域的重要基础研究工具，尤其在长序列动态建模任务中展现出显著优势。
+针对传统时间序列预测方法难以有效挖掘长序列数据内在动态特征的问题，Wu[25]等人提出了Autoformer模型，用引入深度分解架构与自相关机制的方法，实现了显著提升长序列预测性能的效果。针对时间序列在不同周期内存在复杂二维变化的问题，Wu[24]等人提出了TimesNet模型，用将一维时间序列转换为二维张量进行特征提取的方法，实现了更精准捕捉多周期时间变化的效果。针对长序列预测中局部语义信息提取不足的问题，Nie[18]等人提出了PatchTST模型，用将时间序列分割为局部Patch并结合独立通道注意力机制的方法，降低计算复杂度并大幅提升预测精度。针对大规模时间序列模型参数冗余且计算成本高昂的问题，Xu[27]等人提出了FITS模型，用频域内插值重构结合轻量化复数神经网络的方法，实现了在极低参数量下依然保持高精度长序列预测的效果。
+针对常规深度学习预测模型跨领域泛化能力不足的问题，Liu[16]等人提出了Sundial时间序列基础模型，在大规模时间序列语料库上进行充分预训练，在实现了单模态任务上展现出强大零样本预测能力的效果。针对时间序列大模型训练成本高昂的问题，Chen[1]等人提出了VisionTS模型，用将时间序列转化为图像并借助预训练视觉掩码自编码器进行迁移学习的方法，实现了在无需从头训练大模型的情况下依然具备优异零样本预测性能的效果。
+综上，单模态深度学习模型与基础模型虽然在挖掘动态特征与跨领域泛化方面具有优势，但它们仅依赖单一的时间模态，缺乏外部领域知识的显式指导。当面对历史序列相似、但受特定领域背景影响而产生不同未来趋势的跨域场景时，此类模型依然缺乏适应性。
+
+\subsubsection{多模态时间序列预测模型}
+鉴于单模态模型在特定领域知识表达上的局限性，近年来提出了融合外部文本与图像信息的多模态预测架构。
+针对单模态时间序列模型缺乏外部领域知识显式指导的问题，Jin[8]等人提出了Time-LLM模型，用将文本形式的领域描述作为提示对预训练大语言模型进行重编程的方法，实现了特定场景下预测精度显著提升的效果。针对不同模态数据在特征空间中难以对齐的问题，Liu[14]等人提出了CALF多模态框架，用跨模态微调技术将时间序列与大语言模型对齐的方法，实现了增强时间序列预测推理能力的效果。针对现有端到端多模态监督模型在跨领域场景下缺乏零样本泛化能力的问题，Jia[7]等人提出了GPT4MTS多模态预测框架，用将文本领域知识嵌入作为软提示与数值序列在大语言模型中进行深层语义对齐的方法，实现了自适应提取关键领域知识并展现出强大零样本跨模态预测能力的效果。针对电力系统负荷预测中宏观环境信息利用不足的问题，赵俊华[33]等人提出了融合新闻公告文本大模型与多模态特征的预测方法，用将非结构化新闻文本提取为特征向量并与历史负荷融合的方法，实现了提升突发事件下负荷预测准确率的效果。针对新能源出力受气象条件影响剧烈的问题，严正[28]等人提出了源荷协同预测方法，用引入气象云图时空视觉特征并结合ViT网络的方法，实现了增强模型对极端天气感知与预测鲁棒性的效果。针对复杂时空序列中多频带与多尺度信息难以有效融合的问题，Fan[6]等人提出了EV-STLLM多模态预测框架，用结合变分模态分解与大语言模型局部冻结图注意力机制的方法，实现了在复杂跨域场景下显著提升特征融合与预测精度的效果。
+综上，现有的多模态大模型方法虽然在跨域推理方面表现突出，但其原始架构尚未充分考虑真实多模态数据中普遍存在的双端极端异常值干扰。同时，现有方法对文本模态的利用往往依赖于粗糙的静态特征提取，缺乏对复杂文本的大模型预处理与深度清洗；模型在面对全新数据分布时，自主适应和大模型自学习的能力仍有待提升[4]。因此，结合鲁棒预测理论、大模型文本预处理与自学习机制的全新多模态框架成为了亟待进一步研究的关键。
+
+\subsection{本文贡献}
+综上所述，现有购电负荷预测方法大多面向单一数值序列或理想数据场景，难以同时刻画代理购电业务中历史负荷、气象演化与外部事件之间的耦合关系，也难以有效抑制缺失、恒值污染和随机噪声等异常数据对模型训练的干扰。为此，本文提出一种面向代理购电场景的鲁棒多模态协同预测框架RMPF -Orion(Robust Multimodal Prediction Framework)，实现负荷时序、气象信息与文本事件的联合建模，并面向居民、农业和代理工商业等分行业负荷开展协同预测。本文的主要贡献如下：
+
+\subsubsection{构建了面向代理购电场景的多模态输入体系与业务建模框架}
+本文从业务机理与数据统计两个层面分析代理购电负荷的多源耦合特性，系统梳理了负荷变化与天气演变、节假日扰动、行业运行特征及外部事件之间的作用关系。在此基础上，对历史购电序列、气象指标、气象云图与文本事件进行统一时间对齐、滑动窗口构造与相关性组织，构建了面向预测任务的多模态输入体系，为后续模型建模提供了统一的数据基础。
+
+\subsubsection{提出了先验引导多模态协同预测网络PMCF-Net}
+针对代理购电负荷受多源信息共同驱动的特点，本文提出一种代理购电多模态协同预测网络 PMCF-Net（Proxy-load Multimodal Collaborative Forecasting Network）。其中，文本分支采用BERT提取新闻、公告和政策文本的语义表征[33]，图像分支采用ViT提取气象云图中的空间演化特征[28]，时序分支对历史购电及气象统计特征进行窗口切片与token化表示；进一步结合模态压缩与模态引导注意力机制，实现文本、图像与时序特征的动态对齐与深度融合，从而增强模型对天气变化、事件冲击和业务扰动的感知能力。
+
+\subsubsection{提出了趋势一致性鲁棒治理模块TCRG}
+针对购电与气象序列中普遍存在的缺失异常、恒值异常、随机噪声及局部跳变等问题，本文设计了一种趋势一致性鲁棒治理模块 TCRG（Trend Consisten-cy Robust Governance）。该模块通过估计序列的正常演化趋势构建窗口质量评分，并结合近预测端位置加权策略与鲁棒损失函数，对异常样本进行筛权而非直接剔除，从而在保持原始时序连续性的同时，提高模型对脏数据与异常扰动的鲁棒性。
+
+\subsubsection{构建了共享主干—行业分支的多任务预测机制，并引入AFO闭环优化}
+为同时刻画居民、农业和代理工商业负荷之间的共性规律与差异化响应，本文在PMCF-Net基础上构建了共享主干与行业分支结合的多任务预测机制，并引入自适应反馈优化机制 AFO（Adaptive Feedback Optimization）。该机制用于完成文本事件加工、预测结果诊断与误差归因，并通过多智能体协同实现知识反馈与策略更新，形成“事件理解—协同预测—反馈优化”的业务闭环，从而提升模型在真实代理购电场景中的应用适应性[26]。该机制通过Agno多智能体框架实现。
+
+\section{理论框架/研究设计/数据和方法}
+
+\subsection{理论框架}
+在代理购电业务场景下，负荷预测不再是单一时间序列的外推问题，而是一个受到多源信息驱动、多行业耦合及数据不确定性共同影响的复杂预测任务。与传统单变量负荷预测相比，代理购电负荷不仅受到历史用电行为影响，还与气象变化、政策调整、节假日安排及突发事件等外部因素密切相关，因此其演化过程具有更强的环境敏感性与业务耦合特征。
+从负荷形成机制来看，代理购电负荷是历史负荷特征、气象环境信息与外部事件因素共同作用的综合结果。居民、农业及代理工商业用户在用电行为、生产活动及气象敏感性等方面存在显著差异，使不同负荷序列既具有各自独立的变化规律，又共享相似的区域外部驱动因素。因此，代理购电预测不仅需要刻画单一行业内部的时序特征，还需要综合考虑多行业之间的潜在关联。
+同时，实际业务数据在采集与传输过程中往往存在缺失值、异常值及随机噪声等问题，这些不确定性会削弱观测数据对真实用电规律的表达能力，并进一步影响预测模型的稳定性与泛化性能。因此，在多源数据建模之前，有必要对原始时序数据进行面向趋势一致性的鲁棒处理，以降低脏数据对后续建模的干扰。
+此外，代理购电预测不仅服务于数值估计任务，还需要为购电计划制定、风险识别及业务决策提供支持。针对代理购电负荷多模态驱动、数据不确定性显著以及多行业耦合并存等特点，本文构建融合多模态输入、鲁棒时序建模与多任务预测机制的统一预测框架，以提升模型在复杂业务场景下的预测稳定性与适用性。
+基于上述分析，代理购电负荷预测问题可形式化表示为：
+% 请确保在导言区加上 \usepackage{amsmath, amssymb}
+
+\begin{equation}
+    \mathbf{Y}_t = \left( y_t^{(1)}, y_t^{(2)}, y_t^{(3)} \right) = F_{rob} \left( X_t^{(h)}, X_t^{(w)}, X_t^{(e)}, X_t^{(a)} \right) + \varepsilon_t
+\end{equation}
+其中，表示时刻的多行业代理购电负荷输出向量，、和分别表示居民、农业及代理工商业用户在时刻的代理购电负荷；表示历史负荷时序特征，表示气象相关特征，表示事件或文本语义特征，表示多智能体协同分析生成的辅助特征；表示融合多模态信息并具有鲁棒时序建模能力的预测映射函数；为随机扰动项。该式表明，代理购电负荷预测并非对单一历史序列的简单外推，而是对历史负荷、气象信息、事件语义及多智能体辅助信息共同作用下的多任务预测过程。
+
+\subsection{理论框架}
+基于上述理论分析可以看出，代理购电负荷变化同时受到历史负荷特征、气象环境因素、外部事件信息及行业间耦合关系的共同影响，而实际业务场景中的原始数据又普遍存在噪声扰动与异常波动问题。因此，为提高预测模型在复杂场景下的精度、稳定性与适应能力，本文提出以下研究假设：
+
+H1：融合历史负荷、气象信息及事件信息的多源数据建模方法能够更全面地刻画代理购电负荷变化机制，从而提高预测模型的预测精度。
+
+H2：在负荷预测过程中引入鲁棒数据处理机制，有助于降低异常值和噪声扰动对模型训练的影响，从而提高预测模型的稳定性与泛化能力。
+
+H3：在代理购电场景中，同时对居民、农业及工商业等多行业负荷进行联合建模，可以有效利用行业之间的关联信息，从而提升整体负荷预测性能。
+
+H4：在预测系统中引入具有知识理解与推理能力的智能机制，有助于增强预测系统对复杂业务环境的适应能力，并提升预测结果的解释性与持续优化能力。
+上述研究假设将在后续实验分析中通过实证结果进行验证。
+
+\subsection{研究方法与数据来源}
+
+\subsubsection{模型总体框架}
+为综合利用历史负荷、气象信息以及外部事件等多源信息刻画代理购电负荷变化特征，本文构建了一种融合多模态信息的代理购电负荷预测框RMPF-Orion。该框架通过统一建模不同来源的数据，实现从多源数据构建、多模态特征表示到负荷预测的完整流程，并通过引入先验模式信息对预测过程进行引导，从而提升模型在复杂业务场景下的稳定性与泛化能力。整体框架如图1所示。
+
+\begin{figure*}[h]
+    \centering
+    \includegraphics[width=0.9\linewidth]{多模态代理购电负荷预测框架RMPF-Orion.png}
+    \caption{多模态代理购电负荷预测框架RMPF-Orion}
+    \label{fig:placeholder}
+\end{figure*}
+从整体结构来看，该框架主要包括三个阶段：场景解析与数据构建阶段、多模态特征表示阶段以及先验引导预测阶段。三个阶段依次完成多源数据构建、多模态特征提取与融合以及负荷预测任务。
+在场景解析与数据构建阶段，首先对代理购电业务相关的多源数据进行整理与构建，包括历史负荷时间序列数据、气象云图数据以及与电力需求相关的文本事件信息。通过对不同来源的数据进行统一处理与时间对齐，构建能够反映负荷变化环境的多源数据集合。其中，历史负荷数据用于描述电力需求的时间演化特征，气象云图用于反映天气变化对电力需求的空间影响，而文本事件信息则用于补充外部环境变化对负荷波动的潜在影响。在该阶段中，引入Agno Agent模块对数据接入、文本信息整理及数据格式转换等任务进行自动化处理，从而实现多源数据的高效整合与统一管理，为后续多模态建模提供可靠的数据基础。
+在多模态特征表示阶段，对不同模态的数据进行特征编码与统一表示。Agno Agent模块负责协同各模态特征处理流程。文本事件信息通过语义编码模型提取文本特征；时间序列数据通过时序编码方法刻画负荷与气象变量中的趋势与周期特征；气象云图数据则通过视觉编码模型提取天气系统的空间特征。随后，通过跨模态特征融合机制对不同来源的特征进行统一建模，从而形成能够综合反映电力需求变化环境的多模态特征表示。
+在先验引导预测阶段，利用融合后的多模态特征进行代理购电负荷预测。首先通过上下文感知模式选择机制，从历史模式库中检索与当前负荷变化环境相似的典型模式，并构建预测先验信息。随后，在时间条件解码结构中对多模态特征进行联合建模，通过自注意力机制与跨模态注意力机制捕捉不同特征之间的关联关系，并生成未来负荷变化趋势，实现对代理购电负荷的预测输出。在该阶段中，Agno Agent可对预测流程进行辅助管理，从而进一步提升系统的自动化程度与应用可扩展性。
+通过上述三个阶段的协同作用，本文构建了一个从多源数据输入到负荷预测输出的完整多模态预测流程，实现了对复杂电力需求变化环境的综合建模。
+
+\subsubsection{数据来源}
+本文研究所使用的数据主要来源于河南省气象部门业务系统及电力负荷监测数据平台。相关数据通过气象部门内部数据共享平台获取，并采用文件传输协议（FTP）进行定期传输。在数据接入过程中构建了自动化数据获取流程，通过数据接入模块对FTP服务器中的数据进行定期检测、下载与整理，从而实现多源数据的稳定获取。
+在数据类型方面，研究所使用的数据主要包括三类：历史负荷数据、气象观测数据以及与电力需求相关的文本信息。历史负荷数据用于反映不同时间尺度下电力需求的变化趋势；气象观测数据用于刻画天气变化对电力需求的影响；文本信息则用于补充极端天气、节假日安排及社会事件等可能影响电力负荷的外部因素。
+考虑到数据来源于实际业务系统，在数据使用过程中对原始数据进行了必要的脱敏与匿名化处理，对涉及业务系统标识的信息进行统一编码，对部分敏感字段进行了隐藏或模糊化处理，以确保研究过程符合数据安全与隐私保护要求。
+
+\subsubsection{变量说明}
+为便于后续模型构建与实验分析，本文对代理购电负荷预测中涉及的主要变量进行统一说明，如表2-1所示。
+
+\subsubsection{模型构建方法}
+本文所提出的代理购电负荷预测模型主要包括三个关键环节：鲁棒时序表示构建、多模态特征编码与融合以及先验引导条件预测与多目标输出。其中，鲁棒时序表示构建用于缓解原始负荷与气象序列中的异常值、噪声及局部失真问题，从而提取更稳定的时序信息；多模态特征编码与融合用于统一建模文本、时序和图像等异构信息，形成能够综合反映负荷变化环境的联合表示；先验引导条件预测与多目标输出则通过引入历史模式知识对预测过程进行约束，并在统一框架下实现居民、农业及工商业等多行业负荷的联合预测。具体构建过程如下。
+
+1)鲁棒时序表示构建
+
+在代理购电业务场景中，原始负荷序列和气象序列常受到采集误差、缺失补偿、突发扰动及局部异常波动的影响。若直接将观测序列输入预测模型，容易使模型将偶然性噪声误识别为真实演化规律，从而降低预测稳定性。基于此，本文首先对原始时序进行趋势一致性约束下的鲁棒表示构建，以在保留主要趋势结构的同时抑制局部污染对后续建模的干扰。
+
+设长度为\[ L \]的观测时序窗口记为，则其可表示为潜在真实序列与扰动项之和，即：
+
+% 在正文中解释：x_tilde 是观测到的（受扰动的）输入
+\begin{equation}
+    \tilde{\mathbf{x}}_t = \mathbf{x}_t + \delta_t
+\end{equation}
+
+其中，表示时刻对应的观测时序窗口；表示潜在真实时序信号；表示由异常值、噪声及缺失补偿误差共同构成的扰动项。
+为提取序列中的稳定趋势信息，本文构造趋势参考序列 ，并通过鲁棒趋势拟合目标函数进行求解：
+
+\begin{equation}
+    \mathbf{s}_t = \arg \min_{\mathbf{s}} \left( \sum_{i=1}^{L} |\tilde{x}_{t-L+i} - s_i| + \lambda \sum_{i=2}^{L-1} |s_{i-1} - 2s_i + s_{i+1}| \right)
+\end{equation}
+
+其中，表示观测窗口对应的趋势参考序列；表示窗口内第个观测值；表示趋势序列中的对应位置取值；为平滑系数，用于平衡趋势拟合精度与序列平滑程度。该目标函数的第一项用于约束趋势序列与观测值之间的偏差，第二项用于约束趋势变化的平滑性，从而避免局部异常对整体趋势结构的过度干扰。
+在获得趋势参考序列后，本文进一步构造加权异常度量，用于描述当前窗口中局部污染的强弱程度：
+
+\begin{equation}
+    a_t = \sum_{i=1}^{L} \omega_i \left| \tilde{x}_{t-L+i} - s_i \right|
+\end{equation}
+
+其中，表示时刻对应窗口的异常强度；表示位置权重，且满足越接近预测时刻的观测点权重越大。该设计考虑到靠近预测端的局部异常往往会对未来负荷估计产生更直接的影响，因此通过非均匀加权方式增强模型对关键位置异常的识别能力。
+最后，本文基于异常强度对原始序列进行鲁棒映射，得到用于后续编码的有效时序表示：
+
+% 请确保导言区有 \usepackage{amsmath}
+\begin{equation}
+    \mathbf{x}_t^* = R(\tilde{\mathbf{x}}_t) = 
+    \begin{cases} 
+        \tilde{\mathbf{x}}_t, & a_t < \tau \\
+        \mathbf{s}_t, & a_t \geq \tau 
+    \end{cases}
+\end{equation}
+
+其中，表示鲁棒处理后的有效时序表示；表示鲁棒映射函数；为异常判别阈值。当窗口异常程度较低时，保留原始观测信息；当局部异常程度较高时，以趋势参考序列替代原始输入，以减弱噪声污染对后续建模的影响。
+通过上述处理，原始负荷与气象时序数据被转换为更稳定的鲁棒时序表示，从而为后续时间序列切片、嵌入编码以及多模态融合提供更加可靠的数据基础。该步骤对应于方法框架中由原始功率与气象序列向鲁棒时序输入表示的转换过程，是整个多模态负荷预测模型的前置基础环节。
+
+2)多模态特征编码与融合
+
+在获得鲁棒时序表示后，本文进一步对文本事件信息、鲁棒时序信息以及气象云图信息进行统一编码，并通过跨模态融合机制构建多模态联合表示。该过程对应方法框架中的多模态表示阶段，其目标在于将不同来源、不同结构的数据映射到统一特征空间中，从而提升模型对复杂用电场景的刻画能力。
+
+首先，对于文本事件信息，设时刻对应的原始文本输入为，经过分词与语义编码后，其文本特征表示可记为：
+
+\begin{equation}
+    \mathbf{Z}_t^{(e)} = \text{Enc}_{text} \left( \text{Tok}_{text} ( X_t^{(e)} ) \right)
+\end{equation}
+
+其中，表示文本分词操作；表示文本编码器；表示文本模态的语义特征表示。
+考虑到原始文本中可能存在冗余描述，为进一步提取与负荷变化更相关的关键信息，本文引入文本蒸馏映射，得到压缩后的文本表示：
+
+\begin{equation}
+    \tilde{\mathbf{Z}}_t^{(e)} = \text{Dis}_{text} \left( \mathbf{Z}_t^{(e)} \right)
+\end{equation}
+
+其中，表示文本蒸馏映射；表示蒸馏后的文本关键特征。
+其次，对于鲁棒处理后的时序输入，本文先进行归一化与时间片划分，再映射到时序嵌入空间中。其时序特征表示定义为：
+
+\begin{equation}
+    \mathbf{Z}_t^{(h)} = \text{Enc}_{time} \left( \text{Patch} \left( \text{Norm} \left( \mathbf{x}_t^* \right) \right) \right)
+\end{equation}
+
+其中，表示归一化操作；表示时间窗口切片操作；表示时序编码器；表示鲁棒时序模态的嵌入表示。
+再次，对于气象云图输入，本文通过图像切片与视觉编码器提取空间结构特征，其图像模态表示为：
+
+\begin{equation}
+    \mathbf{Z}_t^{(h)} = \text{Enc}_{time} \left( \text{Patch} \left( \text{Norm} \left( \mathbf{x}_t^* \right) \right) \right)
+\end{equation}
+
+其中，表示图像切片操作；表示视觉编码器；表示图像模态的空间特征表示。
+与文本模态类似，为降低图像特征中的冗余信息，进一步得到压缩后的图像关键表示：
+
+\begin{equation}
+    \tilde{\mathbf{Z}}_t^{(i)} = \text{Dis}_{img} \left( \mathbf{Z}_t^{(i)} \right)
+\end{equation}
+
+其中， 表示图像蒸馏映射；表示蒸馏后的图像关键特征。
+在获得三类模态表示后，本文以时序模态作为主干表示，并引入文本和图像对时序注意力分配的引导作用。设时序特征的查询、键、值映射分别为：
+
+\begin{equation}
+    \mathbf{Q}_t = \mathbf{Z}_t^{(h)} \mathbf{W}_Q, \quad \mathbf{K}_t = \mathbf{Z}_t^{(h)} \mathbf{W}_K, \quad \mathbf{V}_t = \mathbf{Z}_t^{(h)} \mathbf{W}_V
+\end{equation}
+
+其中% 这里的 \in \mathbb{R} 定义了矩阵的维度空间
+$\mathbf{W}_Q, \mathbf{W}_K, \mathbf{W}_V $分别表示查询、键和值的线性映射矩阵。
+
+
+进一步地，利用文本和图像蒸馏特征构造模态引导偏置项 ，并将其注入时序注意力计算过程，可得模态引导注意力表示：
+
+\begin{equation}
+    \mathbf{H}_t = \text{Softmax} \left( \frac{\mathbf{Q}_t \mathbf{K}_t^\top + \mathbf{B}_t}{\sqrt{d}} \right) \mathbf{V}_t
+\end{equation}
+
+其中，% H_t 代表时间 t 的加权特征表示
+$\mathbf{H}_t $表示经模态引导后的时序注意力输出；% B_t 通常是一个 L x L 的矩阵，对应序列长度
+$\mathbf{B}_t$表示由文本与图像模态共同生成的相关性偏置；% d 代表特征向量的维度
+ $d$ 表示特征维度。该偏置项能够将外部事件语义与天气空间特征引入时序依赖建模过程中，从而增强模型对关键时段和关键模式的识别能力。
+ 
+最后，本文通过跨模态融合函数将文本、时序和图像特征统一为联合表示：
+
+
+
+其中，表示多模态融合函数；表示融合后的多模态联合特征。该联合表示同时保留了鲁棒时序结构、文本事件语义以及图像空间信息，为后续先验引导预测模块提供统一输入。
+3)先验引导条件预测
+在完成多模态特征编码与融合后，若仅依据当前场景的融合表示进行外推，模型仍可能受到局部波动或短时异常的影响，从而降低预测稳定性。为此，本文在预测阶段引入历史模式先验，通过构建模式库并结合当前场景进行上下文模式选择，实现先验引导的条件预测。多模态融合特征用于刻画当前负荷变化环境，而历史模式先验则提供相似场景下负荷演化的参考信息，两者共同约束未来负荷的生成过程。
+首先，设历史模式库记为：
+
+%% Displayed equations can be tagged using various environments. 
+%% Single line equations can be tagged using the equation environment.
+\begin{equation}
+f(x) = (x+a)(x+b)
+\end{equation}
+
+%% Unnumbered equations are tagged using starred versions of the environment.
+%% amsmath package needs to be loaded for the starred version of equation environment.
+\begin{equation*}
+f(x) = (x+a)(x+b)
+\end{equation*}
+
+%% align or eqnarray environments can be used for multi line equations.
+%% & is used to mark alignment points in equations.
+%% \\ is used to end a row in a multiline equation.
+\begin{align}
+ f(x) &= (x+a)(x+b) \\
+      &= x^2 + (a+b)x + ab
+\end{align}
+
+\begin{eqnarray}
+ f(x) &=& (x+a)(x+b) \nonumber\\ %% If equation numbering is not needed for a row use \nonumber.
+      &=& x^2 + (a+b)x + ab
+\end{eqnarray}
+
+%% Unnumbered versions of align and eqnarray
+\begin{align*}
+ f(x) &= (x+a)(x+b) \\
+      &= x^2 + (a+b)x + ab
+\end{align*}
+
+\begin{eqnarray*}
+ f(x)&=& (x+a)(x+b) \\
+     &=& x^2 + (a+b)x + ab
+\end{eqnarray*}
+
+%% Refer following link for more details.
+%% https://en.wikibooks.org/wiki/LaTeX/Mathematics
+%% https://en.wikibooks.org/wiki/LaTeX/Advanced_Mathematics
+
+%% Use a table environment to create tables.
+%% Refer following link for more details.
+%% https://en.wikibooks.org/wiki/LaTeX/Tables
+\begin{table}[t]%% placement specifier
+%% Use tabular environment to tag the tabular data.
+%% https://en.wikibooks.org/wiki/LaTeX/Tables#The_tabular_environment
+\centering%% For centre alignment of tabular.
+\begin{tabular}{l c r}%% Table column specifiers
+%% Tabular cells are separated by &
+  1 & 2 & 3 \\ %% A tabular row ends with \\
+  4 & 5 & 6 \\
+  7 & 8 & 9 \\
+\end{tabular}
+%% Use \caption command for table caption and label.
+\caption{Table Caption}\label{fig1}
+\end{table}
+
+
+%% Use figure environment to create figures
+%% Refer following link for more details.
+%% https://en.wikibooks.org/wiki/LaTeX/Floats,_Figures_and_Captions
+\begin{figure}[t]%% placement specifier
+%% Use \includegraphics command to insert graphic files. Place graphics files in 
+%% working directory.
+\centering%% For centre alignment of image.
+\includegraphics{example-image-a}
+%% Use \caption command for figure caption and label.
+\caption{Figure Caption}\label{fig1}
+%% https://en.wikibooks.org/wiki/LaTeX/Importing_Graphics#Importing_external_graphics
+\end{figure}
+
+
+%% The Appendices part is started with the command \appendix;
+%% appendix sections are then done as normal sections
+\appendix
+\section{Example Appendix Section}
+\label{app1}
+
+Appendix text.
+
+%% For citations use: 
+%%       \citet{<label>} ==> Lamport (1994)
+%%       \citep{<label>} ==> (Lamport, 1994)
+%%
+Example citation, See \citet{lamport94}.
+
+%% If you have bib database file and want bibtex to generate the
+%% bibitems, please use
+%%
+%%  \bibliographystyle{elsarticle-harv} 
+%%  \bibliography{<your bibdatabase>}
+
+%% else use the following coding to input the bibitems directly in the
+%% TeX file.
+
+%% Refer following link for more details about bibliography and citations.
+%% https://en.wikibooks.org/wiki/LaTeX/Bibliography_Management
+
+\begin{thebibliography}{00}
+
+%% For authoryear reference style
+%% \bibitem[Author(year)]{label}
+%% Text of bibliographic item
+
+\bibitem[Lamport(1994)]{lamport94}
+  Leslie Lamport,
+  \textit{\LaTeX: a document preparation system},
+  Addison Wesley, Massachusetts,
+  2nd edition,
+  1994.
+
+\end{thebibliography}
+\end{document}
+
+\endinput
+%%
+%% End of file `elsarticle-template-harv.tex'.
+
+

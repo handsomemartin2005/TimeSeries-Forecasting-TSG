@@ -1,0 +1,160 @@
+% Source: supplied Word; block indices preserved in migration audit.
+\section{研究方法}
+
+RMPF-Orion 的总体框架如图~\ref{fig:overall} 所示。
+
+\begin{figure*}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figure/tsg_methods/01_Overall_framework_TNR.pdf}
+\caption{RMPF-Orion 代理购电量预测流程。负荷与气象序列、事件公告和气象云图按预测日对齐，模型分别给出居民、农业和代理工商业的基础预测，再按行业修正预测误差。虚线表示训练阶段的窗口加权。}
+\label{fig:overall}
+\end{figure*}
+
+\subsection{基于趋势滤波的代理购电时序异常值处理方法}
+
+代理购电负荷及气象序列可能受到缺失、测量误差和突发波动影响。本文不直接删除或填补可疑观测，而是先从受污染序列中估计参考趋势，再根据窗口与该趋势的偏离程度降低其训练权重。这样既保留时序连续性，也减弱异常窗口对参数学习的影响。
+
+设受污染观测序列为 $\tilde{\mathbf z}=\{\tilde z_1,\ldots,\tilde z_T\}$，参考趋势为 $\mathbf s=\{s_1,\ldots,s_T\}$。采用二阶趋势滤波估计 $\mathbf s$：
+
+\begin{equation}
+\mathbf s^{*}=\arg\min_{\mathbf s}\;\|\tilde{\mathbf z}-\mathbf s\|_1+\lambda\|\mathbf D^{(2)}\mathbf s\|_1,
+\label{eq:word1}
+\end{equation}
+
+其中，$\mathbf D^{(2)}$ 是二阶差分算子，正则化参数 $\lambda$ 控制观测拟合与趋势平滑之间的权衡。估计得到的 $\mathbf s^*$ 与原始观测逐日对齐，作为衡量历史窗口异常程度的参考。预测模型使用原始历史观测作为输入。
+
+设第 $n$ 个样本的历史窗口末日为 $t_n$。TCRG 用预设的位置权重 $w(k)$ 汇总窗口内观测值与同日趋势值的绝对偏差，得到窗口异常评分 $A_n$。
+
+\begin{subequations}\label{eq:word2}
+\begin{equation}
+A_n=\sum_{k=1}^{K} w(k)\left|\tilde z_{t_n-K+k}-s^*_{t_n-K+k}\right|.
+\end{equation}
+
+令 $w(1)\leq\cdots\leq w(K)$，使靠近预测日的偏离在评分中占更大比重。由 $A_n$ 计算整个样本的训练权重 $q_n$。
+
+\begin{equation}
+q_n=\exp(-\beta A_n).
+\end{equation}
+\end{subequations}
+
+其中，$\beta>0$ 控制训练权重随异常评分增大而衰减的速度。对一步预测，$y_n$ 为第 $t_n+1$ 日的实际购电量，$\hat y_n$ 为同日的预测值。训练时用 $q_n$ 加权每个样本的预测误差，并在 $N$ 个样本上取平均。
+
+\begin{equation}
+\mathcal L_{\mathrm{TCRG}}=\frac{1}{N}\sum_{n=1}^{N}q_n\left|\hat y_n-y_n\right|.
+\label{eq:word3}
+\end{equation}
+
+TCRG 的窗口级加权机理如图~\ref{fig:tcrg_detail} 所示。
+
+\begin{figure*}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figure/tsg_methods/02_TCRG_window_weighting_TNR.pdf}
+\caption{TCRG 窗口加权机理。平稳窗口与含尖峰窗口的对比展示了观测值对参考趋势的偏离。越接近预测日，相同幅度的偏离在评分中所占权重越高。在预测误差相同时，异常评分较高的窗口对训练损失的贡献较小。}
+\label{fig:tcrg_detail}
+\end{figure*}
+
+\subsection{面向代理购电负荷预测的多模态特征融合方法}
+
+\subsubsection{文本与图像编码}
+
+历史负荷和气象统计变量构成预测主干；与预测窗口对齐的天气预警、政策公告和社会事件文本，以及气象云图，为主干提供补充信息。对于文本序列 $\mathcal T_n$，本文使用 BERT 提取上下文化语义表示\cite{Devlin2019BERT}：
+
+\begin{equation}
+\mathbf H_n^{\mathrm{text}}=f_{\mathrm{BERT}}(\mathcal T_n).
+\label{eq:word4}
+\end{equation}
+
+该表示用于概括与负荷变化有关的事件信息，而非将原始文本直接输入预测器。
+
+对于与窗口对齐的气象云图 $\mathbf I_n\in\mathbb R^{H\times W\times C}$，本文将其划分为 $N=HW/P^2$ 个大小为 $P\times P$ 的图像块，并用 ViT 获得全局视觉特征\cite{Dosovitskiy2021ViT}：
+
+\begin{equation}
+\mathbf H_n^{\mathrm{img}}=f_{\mathrm{ViT}}\!\left(\mathrm{Patch}(\mathbf I_n)+\mathbf E_{\mathrm{pos}}\right).
+\label{eq:word5}
+\end{equation}
+
+这里的图像特征描述云系覆盖、形态及变化，为天气过程影响负荷的判断提供补充，而不单独承担预测任务。
+
+\subsubsection{模态引导的跨模态融合机制}
+
+设时序主干表示为 $\mathbf H_n^{\mathrm{ts}}$，文本和图像表示分别为 $\mathbf H_n^{\mathrm{text}}$、$\mathbf H_n^{\mathrm{img}}$。以时序表示为查询、外部模态为键和值，计算两类引导信息：
+
+\begin{equation}
+\begin{aligned}\mathbf C_n^m&=\mathrm{Attn}\!\left(\mathbf H_n^{\mathrm{ts}}\mathbf W_Q^m,\mathbf H_n^m\mathbf W_K^m,\mathbf H_n^m\mathbf W_V^m\right),\\&\hspace{4em}m\in\{\mathrm{text},\mathrm{img}\}.\end{aligned}
+\label{eq:word6}
+\end{equation}
+
+随后，将其用于更新时序表示：
+
+\begin{equation}
+\mathbf G_n=\mathrm{Attn}\!\left(\mathbf Q_n,\mathbf K_n,\mathbf V_n;\mathbf C_n^{\mathrm{text}},\mathbf C_n^{\mathrm{img}}\right),
+\label{eq:word7}
+\end{equation}
+
+\begin{equation}
+\mathbf H_n^{\mathrm{fuse}}=\mathbf G_n+\beta_1\mathbf C_n^{\mathrm{text}}+\beta_2\mathbf C_n^{\mathrm{img}}.
+\label{eq:word8}
+\end{equation}
+
+其中，$\mathbf Q_n$、$\mathbf K_n$ 和 $\mathbf V_n$ 为时序自注意力的查询、键和值，$\beta_1$、$\beta_2$ 为可学习的融合权重。换言之，文本和云图信息通过影响时序分支的注意力权重参与预测：文本补充事件信息，云图补充天气形态及其变化信息。
+
+\subsection{先验引导多模态协同预测网络（PMCF-Net）}
+
+如图~\ref{fig:network} 所示，PMCF-Net 根据预测日前的购电量和 29 个气象变量刻画近期用电变化，并引入同一窗口内的事件公告与气象云图。时序分支保留各观测的先后顺序，BERT 提取公告中的事件语义，ViT 编码云系的空间分布。图~\ref{fig:pmcf_encoders} 以天气预警和云图为例，展示了三条分支如何将原始输入转换为可参与融合的特征。时序输入 $X^{\mathrm{ts}}$ 经归一化、分块和位置编码后形成主干表示：
+
+\begin{equation}
+\mathbf H^{\mathrm{time}}=E_{\mathrm{ts}}\!\left(\mathrm{Patch}(\mathrm{RevIN}(X^{\mathrm{ts}}))\right)+E_{\mathrm{pos}}.
+\label{eq:word9}
+\end{equation}
+
+融合模块以时序表示 $\mathbf H^{\mathrm{time}}$ 为查询，从文本和云图中分别提取与当前负荷变化相关的特征，得到融合序列：
+
+\begin{equation}
+\begin{aligned}\tilde{\mathbf X}^{\mathrm{fuse}}=\mathcal F_{\mathrm{cm}}\!\bigl(&\mathbf H^{\mathrm{time}},f_{\mathrm{BERT}}(X^{\mathrm{text}}),\\&f_{\mathrm{ViT}}(X^{\mathrm{image}})\bigr).\end{aligned}
+\label{eq:word10}
+\end{equation}
+
+模型沿时间维度汇总融合序列，得到当前窗口表示 $\mathbf h=\mathrm{Pool}(\tilde{\mathbf X}^{\mathrm{fuse}})$，并计算它与历史原型库 $\mathcal P=\{\mathbf p_m\}_{m=1}^{M}$ 中每个原型的相似度。Softmax 将相似度转换为总和为 1 的权重，相似度越高的历史用电模式在加权表示中所占比重越大。
+
+\begin{equation}
+\begin{aligned}\alpha_m&=\frac{\exp(\mathrm{sim}(\mathbf h,\mathbf p_m))}{\sum_{j=1}^{M}\exp(\mathrm{sim}(\mathbf h,\mathbf p_j))},\\\mathbf z&=\phi\!\left([\mathbf h\,\|\,\sum_{m=1}^{M}\alpha_m\mathbf p_m]\right).\end{aligned}
+\label{eq:word11}
+\end{equation}
+
+图中的两条路径在预测主干前汇合。一路保留当前窗口表示 $\mathbf h$，另一路按上述权重对历史原型向量求和。模型将两者沿特征维度拼接，再经可学习投影 $\phi$ 得到预测特征 $\mathbf z$。对应行业的预测头据此给出基础购电量，随后由残差修正模块估计并叠加该行业的修正量。
+
+\begin{figure*}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figure/tsg_methods/03_PMCF_multimodal_forecasting_TNR.pdf}
+\caption{PMCF-Net 代理购电量预测流程。历史购电量与气象序列、事件文本和气象云图经编码与融合形成当前窗口表示。历史原型按相似度加权汇总后，与当前表示拼接并投影，用于分行业预测和残差修正。}
+\label{fig:network}
+\end{figure*}
+
+\begin{figure*}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figure/tsg_methods/04_BERT_ViT_encoder_mechanisms_TNR.pdf}
+\caption{三类输入的编码机制。（A）BERT 利用双向上下文编码预警文本。（B）ViT 通过图像块之间的注意力提取云系空间特征。（C）时序编码器按时间顺序编码负荷与气象序列，并为跨模态融合提供查询。}
+\label{fig:pmcf_encoders}
+\end{figure*}
+
+\subsection{面向居民、农业与代理工商业负荷的协同预测方法}
+
+针对三类负荷的共性驱动与差异化响应，本文在模型设计中采用“共享主干--行业分支”结构：共享表示 $\mathbf z$ 学习多模态共同信息，行业分支分别输出居民、农业和代理工商业负荷预测，
+
+\begin{equation}
+\begin{aligned}\hat y^{\mathrm{res}}&=f_{\mathrm{res}}(\mathbf z),\quad\hat y^{\mathrm{agr}}=f_{\mathrm{agr}}(\mathbf z),\\\hat y^{\mathrm{ind}}&=f_{\mathrm{ind}}(\mathbf z).\end{aligned}
+\label{eq:word12}
+\end{equation}
+
+本文实验按目标分别训练和评价场景模型，因此结果只验证各场景的预测性能，不将其解释为共享参数联合训练的增益。
+
+\subsection{预测输出误差修正}
+
+为减弱主干预测在部分时段出现的平滑和滞后误差，本文在训练集与验证集上学习轻量残差映射。设 $\hat y_n^{\mathrm{base}}$ 为 PMCF-Net 的原始输出，$\mathbf r_n$ 包含历史滞后值、窗口统计量、日历特征及其与最近观测的偏差，则最终预测为
+
+\begin{equation}
+\hat y_n=\hat y_n^{\mathrm{base}}+g_\theta\!\left(\mathbf r_n,\hat y_n^{\mathrm{base}}-\tilde z_{t_n}\right).
+\label{eq:word13}
+\end{equation}
+
+其中，$\tilde z_{t_n}$ 表示目标行业在历史窗口末日的购电量观测值。$g_{\theta}(\cdot)$ 使用训练集和验证集拟合。该模块用于校正系统性残差，其作用在消融实验中单独检验。

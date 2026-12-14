@@ -1,0 +1,13 @@
+fold,scenario,subset,method,mae,mape,pairs
+later,native,all,aurora_tcrg,272.2316413376589,43.93717520659677,6
+later,native,all,aurora_tcrg_repair,331.25949171352016,42.97117593525692,6
+later,native,all,equal_numeric,62.73753393847861,8.568756006774493,3
+later,regime,all,aurora_tcrg,2199.05948089823,341.1129466245147,30
+later,regime,all,aurora_tcrg_repair,682.400831630254,130.44498299979108,30
+later,regime,all,equal_numeric,96.53420944265987,16.432364113184267,15
+later,spikes,all,aurora_tcrg,328.0712248946121,50.17134685208417,30
+later,spikes,all,aurora_tcrg_repair,422.2195418920151,123.1083179701492,30
+later,spikes,all,equal_numeric,106.0156936280635,13.126630692407334,15
+later,spikes,recent_contamination,aurora_tcrg,355.3117078760777,57.70983482893529,30
+later,spikes,recent_contamination,aurora_tcrg_repair,332.27202015206393,48.4299806349457,30
+later,spikes,recent_contamination,equal_numeric,167.41285089618225,20.112585073110132,15

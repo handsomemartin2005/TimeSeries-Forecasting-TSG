@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "target": "y_agri",
+  "variant": "none",
+  "seed": 5253,
+  "epochs_budget": 30,
+  "max_batches": 0,
+  "smoke_only": false,
+  "best_epoch": 21,
+  "validation_mae": 82.92517910151254,
+  "test_first_step": {
+    "mae": 110.39943487208602,
+    "rmse": 138.58325192002476,
+    "mape": 48.571583741467954,
+    "mape_valid_count": 120,
+    "count": 120
+  },
+  "test_all_horizons": {
+    "mae": 119.10640557712135,
+    "rmse": 143.8040216027116,
+    "mape": 59.31934345100505,
+    "mape_valid_count": 840,
+    "count": 840
+  },
+  "seconds": 479.2343018054962,
+  "batch_size": 8,
+  "lr": 2e-05,
+  "device": "cuda",
+  "initial_model_sha256": "d0225a733bf4e0f65cbc0bec7e66873f51a3b1fa777d902b0bb5d2d3574dc74e",
+  "test_origin_sha256": "818a8684f810d1d8ac281b440b990548b591316b555bf7f415d166563ae55c50"
+}

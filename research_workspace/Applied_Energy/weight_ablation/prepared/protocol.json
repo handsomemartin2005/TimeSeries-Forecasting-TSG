@@ -1,0 +1,47 @@
+{
+  "source": "D:\\PyCharmPojects\\Agno_prediction\\teamB\\outputs\\run_teamB_jiaozuo_20260228_184032\\processed",
+  "source_sha256": "940942ddc4fe7d7052d2f283fec3b8eeebae61633984385663e92c8c9d92b84c",
+  "K": 30,
+  "H": 7,
+  "targets": [
+    "y_agri",
+    "y_resident",
+    "y_proxy_industry"
+  ],
+  "variants": [
+    "none",
+    "uniform",
+    "tail7",
+    "tail7_exp",
+    "linear"
+  ],
+  "common_calendar_start": "2023-07-01",
+  "calendar_end": "2025-10-11",
+  "train_end": "2025-02-02",
+  "validation_end": "2025-06-07",
+  "counts": {
+    "train": 470,
+    "test": 120,
+    "validation": 119
+  },
+  "thresholds": {
+    "none": 32.22751855463129,
+    "uniform": 32.22751855463129,
+    "tail7": 2.888624790193786,
+    "tail7_exp": 0.5632633670105671,
+    "linear": 426.9310038387243
+  },
+  "quantile": 0.9,
+  "trend": "source-equivalent L1 derivative penalty, fitted independently on each historical window",
+  "score_channels": "sum of three standardized sector residual scores",
+  "normalization": "training calendar only; no interpolation; finite common windows only",
+  "loss": "mean(weight*(per_sample_reconstruction_MSE+per_sample_forecast_MSE)); flow disabled in ALL arms",
+  "inference": "trained deterministic linear head; no flow sampling",
+  "context": "last historical day only; no robust_weight in text; same context across arms",
+  "weather_windows": 10,
+  "image_windows": 0,
+  "selection": "lowest unweighted validation MAE; test only after checkpoint selection",
+  "metric": "original units; primary first-step MAE; RMSE/MAPE and pooled horizon secondary",
+  "initialization": "original local Aurora config from scratch; frozen BERT/ViT initialized as source does; no pretrained-weight claim",
+  "notes": "Fresh causal controlled experiment, not a reproduction of historic whole-series-fit metrics."
+}

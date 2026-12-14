@@ -1,0 +1,85 @@
+scope,target,model,n,mae,n_mape,mape_pct
+displayed_30_days,y_agri,Naive-last,30,5.015373333333332,30,5.195536423943825
+displayed_30_days,y_agri,ElasticNet,30,5.221519263666666,30,5.3432904821533596
+displayed_30_days,y_agri,Ridge,30,5.224393092,30,5.3463203096866065
+displayed_30_days,y_agri,Drift,30,5.329458335333333,30,5.473711670322402
+displayed_30_days,y_agri,PatchTST,30,5.346255306000001,30,5.485810727880187
+displayed_30_days,y_agri,DLinear,30,5.372880978666669,30,5.541307472031579
+displayed_30_days,y_agri,ExtraTrees,30,5.735227903333331,30,5.955101873942863
+displayed_30_days,y_agri,Exponential smoothing,30,5.884946774,30,6.128309162527155
+displayed_30_days,y_agri,NLinear,30,5.928330893,30,6.105188194180155
+displayed_30_days,y_agri,Random Forest,30,6.052534807000001,30,6.271639023063342
+displayed_30_days,y_agri,Moving average,30,6.510686665999999,30,6.786132021209458
+displayed_30_days,y_agri,RMPF-Orion,30,6.829688533333335,30,7.1554482913341095
+displayed_30_days,y_agri,HistGradientBoosting,30,8.173936131666666,30,8.545589674831236
+displayed_30_days,y_agri,Seasonal naive,30,9.546330000000001,30,10.060927898830233
+displayed_30_days,y_proxy_industry,Naive-last,30,27.93778666666666,30,3.7546689836515004
+displayed_30_days,y_proxy_industry,PatchTST,30,28.771975049999995,30,3.860105748995807
+displayed_30_days,y_proxy_industry,Drift,30,29.348804446666644,30,3.976638646221467
+displayed_30_days,y_proxy_industry,DLinear,30,29.800945613333326,30,4.060339041991618
+displayed_30_days,y_proxy_industry,NLinear,30,30.374076336666654,30,4.080098425327375
+displayed_30_days,y_proxy_industry,Random Forest,30,33.11393558333334,30,4.494868196650355
+displayed_30_days,y_proxy_industry,ExtraTrees,30,33.487239566666666,30,4.5350206722173
+displayed_30_days,y_proxy_industry,Ridge,30,35.82739851333334,30,4.835474472372981
+displayed_30_days,y_proxy_industry,ElasticNet,30,35.835230186666664,30,4.836458595273443
+displayed_30_days,y_proxy_industry,HistGradientBoosting,30,36.59402916333332,30,4.992222880399087
+displayed_30_days,y_proxy_industry,Exponential smoothing,30,37.57258255,30,5.1335589909613875
+displayed_30_days,y_proxy_industry,Moving average,30,46.03588713666669,30,6.321381953776266
+displayed_30_days,y_proxy_industry,RMPF-Orion,30,47.03017733333334,30,6.474077766498374
+displayed_30_days,y_proxy_industry,Seasonal naive,30,65.67019333333334,30,9.144237914092065
+displayed_30_days,y_resident,Naive-last,30,26.33296666666666,30,3.524000758580207
+displayed_30_days,y_resident,Drift,30,28.989758886666667,30,3.871941740567822
+displayed_30_days,y_resident,Exponential smoothing,30,29.113147223333335,30,3.964683512805323
+displayed_30_days,y_resident,PatchTST,30,30.426666263333324,30,4.072852266380334
+displayed_30_days,y_resident,DLinear,30,30.490538323333322,30,4.068728541622312
+displayed_30_days,y_resident,ExtraTrees,30,30.54533587333333,30,4.0935818886125
+displayed_30_days,y_resident,ElasticNet,30,30.56234614666665,30,4.068473281547184
+displayed_30_days,y_resident,Ridge,30,30.57781184999999,30,4.070651625654253
+displayed_30_days,y_resident,NLinear,30,30.616206066666656,30,4.075903599605516
+displayed_30_days,y_resident,Moving average,30,33.50401904999999,30,4.575224652899708
+displayed_30_days,y_resident,Random Forest,30,33.67536355666666,30,4.491927320747349
+displayed_30_days,y_resident,HistGradientBoosting,30,33.86670156999999,30,4.561905916662075
+displayed_30_days,y_resident,Seasonal naive,30,47.01934666666666,30,6.580301025806607
+displayed_30_days,y_resident,RMPF-Orion,30,54.79507166666666,30,7.582728554834287
+archived_test_per_sector,y_agri,Ridge,569,12.548403475536029,569,6.550308524024031
+archived_test_per_sector,y_agri,ElasticNet,569,12.551390456151143,569,6.548043845888965
+archived_test_per_sector,y_agri,DLinear,569,12.87196258801406,569,6.655885071472354
+archived_test_per_sector,y_agri,NLinear,569,13.040564884393675,569,6.8638859960732805
+archived_test_per_sector,y_agri,Naive-last,569,13.387763620386643,569,6.722837148530772
+archived_test_per_sector,y_agri,Drift,569,15.802738400650261,569,7.985496742733517
+archived_test_per_sector,y_agri,PatchTST,569,18.08703555516696,569,7.698973501048605
+archived_test_per_sector,y_agri,ExtraTrees,569,19.21396878778559,569,7.998896397276384
+archived_test_per_sector,y_agri,Random Forest,569,19.53144203483304,569,8.172543615188673
+archived_test_per_sector,y_agri,HistGradientBoosting,569,21.83992333659051,569,8.97720762652586
+archived_test_per_sector,y_agri,Exponential smoothing,569,29.667422358892797,569,14.233127744816676
+archived_test_per_sector,y_agri,Moving average,569,38.772836306608085,569,18.450361040170403
+archived_test_per_sector,y_agri,RMPF-Orion,569,39.750867669595785,569,19.304400130163074
+archived_test_per_sector,y_agri,Seasonal naive,569,64.77244780316344,569,31.069956109958714
+archived_test_per_sector,y_proxy_industry,NLinear,167,38.309963879041916,167,4.2018901025393145
+archived_test_per_sector,y_proxy_industry,Naive-last,167,38.979295808383235,167,4.235522707617145
+archived_test_per_sector,y_proxy_industry,ElasticNet,167,39.12897607125748,167,4.285151722350616
+archived_test_per_sector,y_proxy_industry,Ridge,167,39.167871469461076,167,4.289315524428111
+archived_test_per_sector,y_proxy_industry,DLinear,167,39.34944688443114,167,4.268128092498461
+archived_test_per_sector,y_proxy_industry,Drift,167,44.445540242514966,167,4.857319843602854
+archived_test_per_sector,y_proxy_industry,Exponential smoothing,167,48.606851959880245,167,5.362226632659141
+archived_test_per_sector,y_proxy_industry,RMPF-Orion,167,57.71545568862276,167,6.415885217667824
+archived_test_per_sector,y_proxy_industry,Moving average,167,58.10971786646707,167,6.429531211697915
+archived_test_per_sector,y_proxy_industry,PatchTST,167,59.576629683233534,167,6.015209519249375
+archived_test_per_sector,y_proxy_industry,Random Forest,167,67.41257689341317,167,6.657030119641058
+archived_test_per_sector,y_proxy_industry,ExtraTrees,167,67.46814990898204,167,6.671085885439951
+archived_test_per_sector,y_proxy_industry,HistGradientBoosting,167,76.20872742275449,167,7.504136675837125
+archived_test_per_sector,y_proxy_industry,Seasonal naive,167,84.20758143712575,167,9.37145625191448
+archived_test_per_sector,y_resident,NLinear,569,48.24192628980668,569,4.1374922945771475
+archived_test_per_sector,y_resident,Naive-last,569,48.714397539543064,569,4.104509764823599
+archived_test_per_sector,y_resident,Ridge,569,49.09812620984183,569,4.177483719714749
+archived_test_per_sector,y_resident,ElasticNet,569,49.10534947012303,569,4.177463897670978
+archived_test_per_sector,y_resident,DLinear,569,49.268803846221445,569,4.218382777574213
+archived_test_per_sector,y_resident,PatchTST,569,57.83475559349738,569,4.581337123774185
+archived_test_per_sector,y_resident,ExtraTrees,569,58.615940362038664,569,4.628134298504676
+archived_test_per_sector,y_resident,Drift,569,59.126546244288235,569,4.881808516416345
+archived_test_per_sector,y_resident,Random Forest,569,60.11602074094903,569,4.8186869976721685
+archived_test_per_sector,y_resident,HistGradientBoosting,569,63.63001205887522,569,4.936942353881354
+archived_test_per_sector,y_resident,Exponential smoothing,569,84.23844732478032,569,6.793098020082993
+archived_test_per_sector,y_resident,Moving average,569,106.24202644815466,569,8.427605452267898
+archived_test_per_sector,y_resident,RMPF-Orion,569,140.4287313532513,569,11.573516113570541
+archived_test_per_sector,y_resident,Seasonal naive,569,169.73467170474518,569,13.362585407161042

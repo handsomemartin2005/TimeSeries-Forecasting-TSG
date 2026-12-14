@@ -1,0 +1,37 @@
+% !TeX program = xelatex
+% Adapted from the official TSG template downloaded 2026-11-15.
+% Word-authoritative Chinese working draft. Compile with XeLaTeX + BibTeX.
+\RequirePackage[T1]{fontenc}
+\documentclass[letterpaper,journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setCJKmainfont{FandolSong-Regular}[BoldFont=FandolSong-Bold,ItalicFont=FandolKai-Regular,SmallCapsFont=FandolSong-Regular]
+\setCJKsansfont{FandolHei-Regular}[BoldFont=FandolHei-Bold]
+\setCJKmonofont{FandolFang-Regular}
+\usepackage{graphicx}
+\usepackage{booktabs,array,tabularx,multirow}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{stfloats}
+\usepackage{placeins}
+\usepackage[hidelinks,unicode]{hyperref}
+\hyphenation{mul-ti-modal fore-cast-ing}
+\begin{document}
+\raggedbottom
+\title{RMPF-Orion：面向代理购电量预测的鲁棒多模态特征融合框架}
+\author{作者A, 作者B, 作者C}
+\maketitle
+\input{tsg_sections/abstract}
+\input{tsg_sections/introduction}
+\input{tsg_sections/methodology}
+\input{tsg_sections/experiments}
+\input{tsg_sections/conclusion}
+\appendices
+\input{tsg_sections/appendix}
+\bibliographystyle{IEEEtran}
+\bibliography{tsg_references}
+\end{document}

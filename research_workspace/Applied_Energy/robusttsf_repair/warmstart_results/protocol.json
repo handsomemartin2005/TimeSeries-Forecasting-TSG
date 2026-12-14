@@ -1,0 +1,30 @@
+{
+  "epochs": 6,
+  "lr": 2e-05,
+  "batch": 48,
+  "folds": {
+    "later": [
+      "2025-02-03",
+      "2025-06-08",
+      "2025-10-12",
+      [
+        5252,
+        5253,
+        5254
+      ]
+    ]
+  },
+  "test_stress_seeds": [
+    1051,
+    1052,
+    1053,
+    1054,
+    1055
+  ],
+  "source_sha256": {
+    "warmstart_aurora.py": "33e7147813bd04c5e32e479ba4ded3176dc9a46bda86e9b10f5b4ede5922ed98",
+    "retrain_aurora.py": "b3023f37cc333b4a91069fbbd788952c8cec36a44a29449a2eb4a163e81c1718",
+    "prepared.npz": "e2e73618fe9e0696953f7bb3e0a250c4bc64213ba95d2bbaa8b6a5bc22378ca3",
+    "followup.py": "0408a1a4d5332eaf6cf0b43d268bc5ac6d8070184d24072647dba31c0a8f5e1d"
+  }
+}

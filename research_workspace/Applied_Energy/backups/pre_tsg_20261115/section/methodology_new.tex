@@ -1,0 +1,121 @@
+\section{研究方法}
+
+\subsection{基于趋势滤波的代理购电时序异常值处理方法}
+
+代理购电负荷及气象序列可能受到缺失、测量误差和突发波动影响。本文不直接删除或填补可疑观测，而是先从受污染序列中估计参考趋势，再根据窗口与该趋势的偏离程度降低其训练权重。这样既保留时序连续性，也减弱异常窗口对参数学习的影响。
+
+设受污染观测序列为 $\tilde{\mathbf z}=\{\tilde z_1,\ldots,\tilde z_T\}$，参考趋势为 $\mathbf s=\{s_1,\ldots,s_T\}$。采用二阶趋势滤波估计 $\mathbf s$：
+\begin{equation}
+\mathbf{s}^{*}=\arg\min_{\mathbf{s}}
+\|\tilde{\mathbf{z}}-\mathbf{s}\|_1+lambda\|\mathbf{D}^{(2)}\mathbf{s}\|_1,
+\label{eq:trend_filter}
+\end{equation}
+其中，第一项保持趋势与观测的一致性，第二项抑制局部尖刺和高频波动；$\lambda$ 控制二者的权衡，$\mathbf{D}^{(2)}$ 为二阶差分算子。
+
+在此基础上，TCRG 对第 $n$ 个长度为 $K$ 的输入窗口 $\tilde{\mathbf{x}}_n$ 计算质量评分，并据此构造加权训练损失：
+\begin{equation}
+A(\tilde{\mathbf{x}}_n)=\sum_{k=1}^{K}w(k)\left|\tilde{x}_n^{(k)}-s_n^{(k)}\right|,qquad
+\omega_n=\exp\big(-\beta A(\tilde{\mathbf{x}}_n)\big),
+\label{eq:tcrg_score}
+\end{equation}
+\begin{equation}
+\mathcal{L}_{\mathrm{TCRG}}=\frac{1}{N}\sum_{n=1}^{N}\omega_n\left|\hat y_n-y_n\right|,qquad
+w(1)\leq\cdots\leq w(K).
+\label{eq:tcrg_loss}
+\end{equation}
+其中，$s_n^{(k)}$ 为参考趋势窗口中的对应位置，$w(k)$ 对接近预测时点的位置赋予更高权重，$\beta$ 为权重衰减系数。偏离趋势较大的窗口获得较小的 $\omega_n$，从而在训练中贡献较少。
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.90\textwidth]{TCRG.png}
+    \caption{TCRG 模块流程。}
+    \label{fig:TCRG}
+\end{figure*}
+
+\subsection{面向代理购电负荷预测的多模态特征融合方法}
+
+\subsubsection{文本与图像编码}
+
+历史负荷和气象统计变量构成预测主干；与预测窗口对齐的天气预警、政策公告和社会事件文本，以及气象云图，为主干提供补充信息。对于文本序列 $\mathcal{T}_n$，本文使用 BERT 提取上下文化语义表示\cite{Devlin2019BERT}：
+\begin{equation}
+\mathbf{H}_n^{\mathrm{text}}=f_{\mathrm{BERT}}(\mathcal{T}_n).
+\label{eq:bert_encoding}
+\end{equation}
+该表示用于概括与负荷变化有关的事件信息，而非将原始文本直接输入预测器。
+
+对于与窗口对齐的气象云图 $\mathbf I_n\in\mathbb{R}^{H\times W\times C}$，本文将其划分为 $N=HW/P^2$ 个大小为 $P\times P$ 的图像块，并用 ViT 获得全局视觉特征\cite{Dosovitskiy2021ViT}：
+\begin{equation}
+\mathbf{H}_n^{\mathrm{img}}=f_{\mathrm{ViT}}\!\left(\mathrm{Patch}(\mathbf I_n)+\mathbf E_{\mathrm{pos}}\right).
+\label{eq:vit_encoding}
+\end{equation}
+这里的图像特征描述云系覆盖、形态及变化，为天气过程影响负荷的判断提供补充，而不单独承担预测任务。
+
+\subsubsection{模态引导的跨模态融合机制}
+
+设时序主干表示为 $\mathbf H_n^{\mathrm{ts}}$，文本和图像表示分别为 $\mathbf H_n^{\mathrm{text}}$、$\mathbf H_n^{\mathrm{img}}$。以时序表示为查询、外部模态为键和值，计算两类引导信息：
+\begin{equation}
+\mathbf C_n^{m}=\mathrm{Attn}\!\left(
+\mathbf H_n^{\mathrm{ts}}\mathbf W_Q^m,
+\mathbf H_n^{m}\mathbf W_K^m,
+\mathbf H_n^{m}\mathbf W_V^m
+\right),\quad m\in\{\mathrm{text},\mathrm{img}\}.
+\label{eq:cross_modal_attention}
+\end{equation}
+随后，将其用于更新时序表示：
+\begin{equation}
+\mathbf G_n=\mathrm{Attn}\!\left(\mathbf Q_n,\mathbf K_n,\mathbf V_n;\mathbf C_n^{\mathrm{text}},\mathbf C_n^{\mathrm{img}}\right),
+\end{equation}
+\begin{equation}
+\mathbf H_n^{\mathrm{fuse}}=\mathbf G_n+\beta_1\mathbf C_n^{\mathrm{text}}+\beta_2\mathbf C_n^{\mathrm{img}}.
+\label{eq:multimodal_fusion}
+\end{equation}
+其中，$\mathbf Q_n$、$\mathbf K_n$ 和 $\mathbf V_n$ 为时序自注意力的查询、键和值，$\beta_1$、$\beta_2$ 为可学习的融合权重。换言之，文本和云图信息通过影响时序分支的注意力权重参与预测：文本补充事件信息，云图补充天气形态及其变化信息。
+
+\subsubsection{先验引导多模态协同预测网络（PMCF-Net）}
+
+PMCF-Net 将经 TCRG 处理的负荷--气象时序作为主干，将上述文本和图像特征作为辅助输入，其结构如图~\ref{fig:pmcf_net} 所示。时序输入 $X^{\mathrm{ts}}$ 经归一化、分块和位置编码后形成主干表示：
+\begin{equation}
+\mathbf H^{\mathrm{time}}=E_{\mathrm{ts}}\!\left(\mathrm{Patch}(\mathrm{RevIN}(X^{\mathrm{ts}}))\right)+E_{\mathrm{pos}}.
+\label{eq:pmcf_time_embedding}
+\end{equation}
+融合模块以 $\mathbf H^{\mathrm{time}}$ 为核心，整合文本和云图编码结果：
+\begin{equation}
+\tilde{\mathbf X}^{\mathrm{fuse}}=\mathcal F_{\mathrm{cm}}\!\left(
+\mathbf H^{\mathrm{time}},f_{\mathrm{BERT}}(X^{\mathrm{text}}),f_{\mathrm{ViT}}(X^{\mathrm{image}})
+\right).
+\label{eq:pmcf_fusion}
+\end{equation}
+为编码与当前窗口相近的历史模式，模型根据场景摘要 $\mathbf h=\mathrm{Pool}(\tilde{\mathbf X}^{\mathrm{fuse}})$ 对原型库 $\mathcal P=\{\mathbf p_m\}_{m=1}^{M}$ 加权：
+\begin{equation}
+\alpha_m=\frac{\exp(\mathrm{sim}(\mathbf h,\mathbf p_m))}{\sum_{j=1}^{M}\exp(\mathrm{sim}(\mathbf h,\mathbf p_j))},\qquad
+\mathbf z=\phi\!\left([\mathbf h\,\|\,\sum_{m=1}^{M}\alpha_m\mathbf p_m]\right).
+\label{eq:pmcf_prior}
+\end{equation}
+其中，$\mathbf z$ 为预测头的输入表示。该设计以历史负荷规律为基础，并在出现事件或天气变化时使用外部模态进行补充。
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.88\textwidth]{PMCF-Net.png}
+    \caption{先验引导多模态协同预测网络（PMCF-Net）结构。}
+    \label{fig:pmcf_net}
+\end{figure*}
+
+\subsection{面向居民、农业与代理工商业负荷的协同预测方法}
+
+针对三类负荷的共性驱动与差异化响应，本文在模型设计中采用“共享主干--行业分支”结构：共享表示 $\mathbf z$ 学习多模态共同信息，行业分支分别输出居民、农业和代理工商业负荷预测，
+\begin{equation}
+\hat y^{\mathrm{res}}=f_{\mathrm{res}}(\mathbf z),\qquad
+\hat y^{\mathrm{agr}}=f_{\mathrm{agr}}(\mathbf z),\qquad
+\hat y^{\mathrm{ind}}=f_{\mathrm{ind}}(\mathbf z).
+\label{eq:pmcf_outputs}
+\end{equation}
+本文实验按目标分别训练和评价场景模型，因此结果只验证各场景的预测性能，不将其解释为共享参数联合训练的增益。
+
+\subsection{预测输出误差修正}
+
+为减弱主干预测在部分时段出现的平滑和滞后误差，本文在训练集与验证集上学习轻量残差映射。设 $\hat y_n^{\mathrm{base}}$ 为 PMCF-Net 的原始输出，$\mathbf r_n$ 包含历史滞后值、窗口统计量、日历特征及其与最近观测的偏差，则最终预测为
+\begin{equation}
+\hat y_n=\hat y_n^{\mathrm{base}}+g_{\theta}\!\left(\mathbf r_n,\hat y_n^{\mathrm{base}}-x_n^{\mathrm{last}}\right).
+\label{eq:error_correction}
+\end{equation}
+其中，$g_{\theta}(\cdot)$ 仅使用训练集和验证集拟合，不使用测试集标签。该模块用于校正系统性残差，其作用在消融实验中单独检验。

@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,graphicx,booktabs,caption,microtype,placeins}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\topfraction}{.93}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.06}
+\renewcommand{\floatpagefraction}{.72}
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\widefig}[4]{\begin{figure}[htbp]\centering\includegraphics[width=#2\linewidth,height=.59\textheight,keepaspectratio]{#1}\caption{#3}\label{#4}\end{figure}}
+\newcommand{\pairedfig}[3]{\begin{minipage}[t]{.48\linewidth}\centering\vspace{0pt}\includegraphics[width=\linewidth]{#1}\caption{#2}\label{#3}\end{minipage}}
+\title{\bfseries RMPF-Orion for day-ahead electricity procurement forecasting with weather imagery, event notices and historical demand patterns}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Grid companies that purchase electricity on behalf of end users must estimate the next day's energy requirement for customers with different weather sensitivities and consumption patterns. Recent demand offers a strong starting point, but a sharp change near the forecast date may reflect either a measurement problem or a genuine shift in use. We present RMPF-Orion, a sector-specific forecasting framework that weights training windows by their departure from a local trend and uses the recent demand trajectory to retrieve information from weather imagery, dated notices and historical demand prototypes. A residual model then adjusts the base forecast using information available at the forecast origin. In a chronological holdout comparison for Jiaozuo, China, mean absolute percentage error was 6.30\% for agricultural purchases, 4.00\% for residential purchases and 4.11\% for commercial and industrial purchases. The lowest corresponding errors among 13 baselines were 6.37\%, 4.08\% and 4.21\%. Residual correction accounted for the largest measured reduction in error. In a separate input ablation, adding both external modalities reduced percentage error modestly for residential and commercial and industrial customers, while agricultural demand was forecast equally well from numerical inputs alone at the reported precision.
+\end{abstract}
+\noindent\textbf{Keywords}\quad electricity procurement, day-ahead forecasting, load forecasting, multimodal learning, residual correction
+
+\section{Introduction}
+Under China's agency electricity purchasing arrangements, grid companies procure power for eligible customers who do not purchase directly in the market. Planning requires separate estimates of commercial and industrial purchases and of electricity supplied to residential and agricultural users \cite{ndrc}. The target in this study is daily energy purchased for each customer group. Errors on a residential peak day and errors during a brief agricultural upswing affect different parts of the procurement plan, even when they occur under the same regional weather conditions.
+
+Recent electricity use and temperature are established predictors of short-term demand \cite{fan,taylor}. Persistence is particularly competitive at a one-day horizon because much of yesterday's consumption recurs today. Two situations complicate this forecast. First, an unreliable reading close to the forecast date can distort the relationship learned from an otherwise informative window. Second, customers can respond differently to the same external event. A weather alert provides its timing in words, a cloud image records its spatial setting, and the recent load trace shows whether consumption has already started to respond. An operator needs to know how much these additional sources contribute once recent consumption and numerical weather observations are available.
+
+RMPF-Orion addresses both situations within a single forecasting workflow. It retains the observations supplied to the predictor while reducing the training influence of windows that depart markedly from a reference trend. It uses the time-series representation to select supporting evidence from text and imagery, then matches the resulting representation to historical load patterns. The same architecture is fitted separately for each sector. We evaluate which components improve the forecast, how large the improvement is relative to simple operational baselines, and where errors persist during rapid changes in demand.
+
+\section{Data and forecasting task}
+The records cover Jiaozuo from 1 January 2018 to 11 October 2025, with 2,841 daily time points. The residential and agricultural histories span the study period. The commercial and industrial series has usable observations from 4 July 2023. We refer to this last group as C\&I. For a forecast issued on day $t$, the target is the purchase volume $y_{t+1}$ for one sector. The numerical input contains the preceding purchase volumes and 29 meteorological variables. Auxiliary inputs comprise dated event notices, including weather warnings and policy announcements, and weather cloud images aligned with the input window. The forecast date determines which records belong to each example.
+
+The quality assessment identifies 894 spike events and one extended missing interval, principally affecting the early C\&I record. A departure from the prevailing level can also be an informative peak. We therefore use deviations to control the influence of a training window and retain its observed trajectory as an input. The distinction matters most near turning points, where removing a genuine peak would erase information about the following day's demand.
+
+\section{Forecasting method}
+Figure~\ref{fig:overview} follows the forecast from date alignment through sector-level correction. The dashed branch operates during training. At prediction time, the numerical sequence, available event text and weather imagery pass through the forecasting network to generate a base estimate for the selected sector.
+\widefig{fig01}{.87}{Daily electricity purchase forecasting with RMPF-Orion. Windows are aligned by forecast date. Each sector model produces a base forecast and an estimated correction.}{fig:overview}
+
+\subsection{Trend-based weighting of training windows}
+The time-series quality module (TCRG) estimates a piecewise-linear reference trend for a numerical series $x$. With $D^{(2)}$ denoting the second-difference operator, the estimate is
+\begin{equation}
+s^\star=\arg\min_s \|x-s\|_1+\lambda\|D^{(2)}s\|_1 .
+\end{equation}
+The first term measures departure from the observations. The second penalizes changes in slope, allowing a sustained rise or decline to enter the reference trend while limiting its response to isolated spikes. For a window $n$ of length $K$, the anomaly score $A_n$ and training weight $\omega_n$ are
+\begin{equation}
+A_n=\sum_{k=1}^{K} w(k)|x_{n,k}-s^\star_{n,k}|,\qquad
+\omega_n=\exp(-\beta A_n).
+\end{equation}
+The positional weights $w(k)$ are nondecreasing toward the forecast date. Two deviations of the same magnitude can therefore have different effects on training. A spike near the end of a window receives greater emphasis when the position weights increase. The loss averages $\omega_n|\hat y_n-y_n|$ over training windows. Figure~\ref{fig:trend} shows why a window with a larger anomaly score contributes less for a given forecast error.
+\widefig{fig02}{.85}{From trend departure to training weight. A late spike increases the anomaly score through its magnitude and position within the window.}{fig:trend}
+
+\subsection{Multimodal encoding and historical prototypes}
+The prior-guided multimodal collaborative forecasting network (PMCF-Net) first normalizes the load and weather sequence, divides it into temporal patches and encodes their order. The BERT text encoder \cite{bert} represents each notice token in its surrounding context. For example, the timing in a heat alert helps distinguish an event relevant to the next purchase day from one occurring outside the input window. The vision transformer (ViT) \cite{vit} divides a cloud image into patches, adds positional information and uses attention across patches to represent the surrounding cloud field. Figures~\ref{fig:model} and~\ref{fig:enc} show how these representations enter the forecast.
+
+The temporal features supply the queries in two cross-attention operations. The encoded text supplies keys and values for one operation, and image patches supply them for the other. Learned weights combine the resulting event and cloud features with the temporal representation. Pooling across time yields a vector $h$ for the current window. Given historical prototypes $p_1,\ldots,p_M$, the network computes
+\begin{equation}
+\alpha_m=\frac{\exp(\mathrm{sim}(h,p_m))}{\sum_{j=1}^{M}\exp(\mathrm{sim}(h,p_j))},
+\qquad z=\phi\!\left(\left[h\,\middle\|\,\sum_{m=1}^{M}\alpha_m p_m\right]\right).
+\end{equation}
+A prototype resembling the current window contributes more to the weighted historical representation. Concatenation retains the current window as a separate input to the learned projection $\phi$. The sector predictor consequently has access to the observed trajectory even when several historical patterns receive similar weights.
+\widefig{fig03}{.90}{PMCF-Net. The lower-left panel shows prototype weighting, concatenation with the current window and projection into the forecasting backbone.}{fig:model}
+\widefig{fig04}{.90}{Encoding aligned inputs. Bidirectional attention places event words in context (A), visual attention relates cloud patches across the image (B), and temporal patches supply the queries for cross-modal attention (C).}{fig:enc}
+
+\subsection{Sector forecasts and residual correction}
+The backbone maps $z$ to a base purchase forecast for the sector under study. To address lag around peaks and reversals, a residual model takes lagged purchases, window statistics, calendar variables and the difference between the base forecast and the most recent observation. If $r_t$ collects these predictors, the final estimate is $\hat y_{t+1}=\hat y^{\mathrm{base}}_{t+1}+g(r_t)$. The correction is fitted using training and validation data. Residential, agricultural and C\&I models are trained and evaluated separately. Their shared architectural design permits the same evaluation across sectors, while each fit can respond differently to weather and recent consumption.
+
+\section{Results}
+\subsection{Demand patterns and evaluation design}
+Residential purchases show pronounced winter and summer peaks. Agricultural purchases are smaller in absolute terms but vary more relative to their mean. The coefficient of variation over the observed record is 0.66 for agriculture, compared with 0.41 for residential purchases and 0.17 for C\&I. Figures~\ref{fig:history} and~\ref{fig:annual} distinguish changes in annual level from variation within a year. The C\&I panel begins at its first usable observation. The smaller number of years available for this sector is especially relevant when interpreting its seasonal profile. Figure~\ref{fig:months} shows the wide summer distribution for agriculture and the two seasonal peaks for residential customers.
+\begin{figure}[htbp]\centering
+\pairedfig{fig05}{Daily purchases and 30-day rolling means. Each sector spans its available record.}{fig:history}\hfill
+\pairedfig{fig06}{Annual mean daily purchases and within-year coefficients of variation. The 2025 record ends on 11 October.}{fig:annual}
+\end{figure}
+
+We use two evaluation scopes. The historical rolling evaluation summarizes one-step estimates over each sector's available evaluation dates. Validation selected seven-day input windows for agriculture and C\&I and a fourteen-day window for the residential sector. For the baseline comparison, the most recent 20\% of valid observations per sector, with a minimum of 120 points, form a chronological test period. Baselines include persistence, drift and seasonal extrapolation, lag-based regression and tree ensembles, and the NLinear, DLinear and PatchTST time-series models \cite{zeng,nie}. We report mean absolute error (MAE), root mean squared error (RMSE) and mean absolute percentage error (MAPE). MAE and RMSE retain the purchase-volume scale. Percentage error provides a complementary comparison across sectors with different purchase volumes.
+
+\begin{figure}[htbp]\centering
+\pairedfig{fig07}{Monthly purchase distributions. Half violins show density, boxes show the interquartile range, and whiskers span the 10th to 90th percentiles.}{fig:months}\hfill
+\pairedfig{fig08}{Observed purchases and archived one-step forecasts over the latest 365 valid prediction dates in each sector.}{fig:year}
+\end{figure}
+\subsection{Historical forecasts and chronological benchmark}
+Table~\ref{tab:history} summarizes the historical rolling evaluation. Agriculture has the smallest absolute errors because its purchase volumes are comparatively low. C\&I has the lowest percentage error despite its shorter history. Figure~\ref{fig:year} shows where aggregate errors arise. Several narrow agricultural peaks recur within a season, and the forecast can still be rising when the observed series has begun to fall. Residential forecasts also lag some sharp reversals after peak days.
+\begin{table}[htbp]\centering
+\caption{Historical rolling one-step forecasts. The mean row gives equal weight to each sector.}\label{tab:history}
+\begin{tabular}{lrrrr}\toprule Sector & Dates & MAE & RMSE & MAPE (\%)\\\midrule
+Agricultural & 2,813 & 17.38 & 32.97 & 12.19\\
+Residential & 2,806 & 138.68 & 211.39 & 13.31\\
+C\&I & 831 & 57.74 & 77.76 & 7.17\\
+Sector mean & & 71.27 & 107.37 & 10.89\\\bottomrule\end{tabular}
+\end{table}
+
+On the chronological benchmark, RMPF-Orion achieves the lowest reported MAE and MAPE in each sector (Table~\ref{tab:bench}). The margin over a strong baseline is small. In agriculture, ridge regression achieves 6.37\% MAPE compared with 6.30\% for RMPF-Orion. For residential customers the corresponding values are 4.08\% and 4.00\%. In C\&I, both persistence and elastic net reach 4.21\%, compared with 4.11\% for the proposed model. These differences of 0.07--0.10 percentage points put the component results below into perspective: a component can substantially improve the network's own base forecast while delivering a much smaller advantage over an inexpensive operational benchmark.
+\begin{table}[htbp]\centering\small
+\caption{One-step errors on the chronological holdout. MAPE is expressed as a percentage. All methods are compared within sector.}\label{tab:bench}
+\begin{tabular}{lrrrrrr}\toprule & \multicolumn{2}{c}{Agricultural} & \multicolumn{2}{c}{Residential} & \multicolumn{2}{c}{C\&I}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}Method & MAE & MAPE & MAE & MAPE & MAE & MAPE\\\midrule
+Last observation & 13.42 & 6.73 & 48.20 & 4.09 & 38.62 & 4.21 \\
+Drift & 15.55 & 7.87 & 57.71 & 4.80 & 43.81 & 4.81 \\
+Weekly persistence & 63.02 & 30.34 & 160.73 & 12.74 & 79.36 & 8.92 \\
+7-day moving average & 37.93 & 18.10 & 101.55 & 8.11 & 56.30 & 6.27 \\
+Exponential smoothing & 29.44 & 14.06 & 81.88 & 6.60 & 47.60 & 5.29 \\
+Ridge & 12.20 & 6.37 & 47.20 & 4.08 & 38.45 & 4.26 \\
+Elastic net & 12.69 & 6.47 & 47.78 & 4.10 & 38.06 & 4.21 \\
+Random forest & 18.90 & 7.98 & 55.84 & 4.56 & 65.34 & 6.46 \\
+Extra trees & 18.51 & 7.88 & 55.66 & 4.52 & 63.21 & 6.28 \\
+Histogram gradient boosting & 19.82 & 8.14 & 57.84 & 4.53 & 74.22 & 7.27 \\
+NLinear & 12.84 & 6.71 & 47.96 & 4.14 & 39.65 & 4.33 \\
+DLinear & 18.00 & 8.71 & 53.11 & 4.45 & 47.85 & 5.25 \\
+PatchTST & 28.81 & 12.14 & 89.28 & 7.22 & 79.75 & 8.21 \\
+RMPF-Orion & 12.06 & 6.30 & 46.71 & 4.00 & 37.11 & 4.11 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Weather sensitivity and local forecast error}
+Figure~\ref{fig:weather} shows why the same weather inputs deserve different weights across sectors. The residential series is most strongly associated with minimum temperature ($r=-0.681$), consistent with the high purchase volumes seen during cold periods. Agriculture has positive correlations with both maximum and minimum temperature ($0.217$ and $0.215$), and its strongest negative correlation is with pressure ($-0.376$). In C\&I the most prominent contrasts are wind speed ($-0.431$) and solar radiation ($0.286$). These descriptive associations characterize the historical record. They do not identify the response to an isolated weather intervention.
+\widefig{fig09}{.52}{Pearson correlations between daily sector purchases and 12 meteorological variables. Each row uses the same scale across sectors.}{fig:weather}
+
+Figure~\ref{fig:local} aligns the most recent 120 dates with valid forecasts for all three sectors. Showing signed errors alongside purchase volumes distinguishes sustained bias from delayed turning points. In the latter case, the error can change sign across a peak as the forecast first undershoots the upswing and then overshoots the decline. The opposite signs would partially cancel in a mean signed error, although both days would require a procurement adjustment. The seven-day example in Fig.~\ref{fig:future} illustrates how the same reporting workflow can produce a point trajectory and empirical P10--P90 bounds. Realized purchases were unavailable for that future period, so the example provides no estimate of interval coverage.
+\widefig{fig10}{1}{Archived one-step forecasts on 120 common valid dates. The right column shows forecast minus observation on each date, with independent vertical scales by sector.}{fig:local}
+\widefig{fig11}{.82}{Seven-day purchase forecasts and empirical 10th--90th percentile intervals by sector.}{fig:future}
+
+\subsection{What contributes to forecast accuracy?}
+Residual correction produces the largest measured change relative to the corresponding base model (Table~\ref{tab:correction}). For agriculture it reduces MAPE by 12.26 percentage points, from 18.56\% to 6.30\%. The corresponding reductions are 7.15 points for residential customers and 2.13 points for C\&I. A relatively simple adjustment using recent purchases and the base forecast's departure from the last observation therefore accounts for much of the final model's ability to compete with persistence.
+\begin{table}[htbp]\centering
+\caption{Effect of residual correction on matching holdout dates.}\label{tab:correction}
+\begin{tabular}{lrrrr}\toprule &\multicolumn{2}{c}{MAE}&\multicolumn{2}{c}{MAPE (\%)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}Sector & Base & Corrected & Base & Corrected\\\midrule
+Agricultural &38.91&12.06&18.56&6.30\\Residential &134.25&46.71&11.15&4.00\\C\&I &55.67&37.11&6.24&4.11\\\bottomrule\end{tabular}
+\end{table}
+
+The matched TCRG comparison yields smaller changes. For the 2,813 agricultural, 2,813 residential and 810 C\&I evaluation points in that comparison, window weighting and robust context reduce MAPE from 12.37\% to 12.34\%, from 9.64\% to 9.60\%, and from 7.13\% to 7.08\%, respectively. Table~\ref{tab:modality} assesses a different question: what the external records contribute when the temporal backbone and TCRG configuration are held fixed. Residential MAPE falls from 9.61\% with numerical inputs to 9.57\% with both auxiliary sources. For C\&I, the decline is from 7.17\% to 7.11\%. In agriculture, numerical inputs alone match the full model's MAPE and yield a slightly lower MAE. The evidence for adding the external modalities is thus strongest in the residential and C\&I comparisons, and even there the absolute differences are small.
+\begin{table}[htbp]\centering\small
+\caption{Input ablation with the same temporal backbone. TS includes purchases and 29 numerical weather variables.}\label{tab:modality}
+\begin{tabular}{lrrrrrr}\toprule &\multicolumn{2}{c}{Agricultural}&\multicolumn{2}{c}{Residential}&\multicolumn{2}{c}{C\&I}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}Inputs & MAE & MAPE (\%) & MAE & MAPE (\%) & MAE & MAPE (\%)\\\midrule
+TS &17.28&12.31&102.70&9.61&57.37&7.17\\
+TS + text &17.40&12.39&102.59&9.59&57.09&7.12\\
+TS + imagery &17.41&12.39&102.41&9.59&56.95&7.12\\
+All three &17.38&12.31&102.31&9.57&56.80&7.11\\\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Feature attribution}
+The agricultural SHAP analysis \cite{shap} assigns contributions to historical load features as well as to dimensions of the text and image embeddings (Fig.~\ref{fig:shap}). This finding complements the agricultural ablation. The fitted predictor can use information from an embedding even when an alternative model using numerical inputs achieves the same rounded MAPE. A contribution attributed to a latent dimension does not by itself identify a specific weather event or farming activity. The dependence plots in the Appendix show how individual contributions vary across observed feature values.
+\widefig{fig12}{.9}{Agricultural feature attributions. The panels show the ranking of individual features, contributions by modality and the distribution of SHAP values.}{fig:shap}
+\section{Discussion and conclusions}
+For a utility purchasing electricity one day ahead, the strongest benchmark in this study is often yesterday's observation or a regularized regression on recent demand. RMPF-Orion improves on those baselines in each of the three reported sector comparisons. The experiments also specify where effort is most likely to matter. Correcting a stale base forecast has a large effect around fast changes in demand. Incorporating event notices and cloud fields gives smaller gains that depend on the customer group. The agricultural results make a practical case for retaining a numerical-only configuration as a benchmark wherever auxiliary data collection carries a material cost.
+
+The evidence comes from one region and one primary forecast horizon. The short C\&I record particularly limits the number of independent seasonal cycles available for evaluation. The reported comparisons also leave open how much of the forecast accuracy is attributable to the historical prototype bank itself. A prototype-removal experiment on identical forecast dates would isolate that contribution. A prospective evaluation across regions could then test whether the sector differences persist as weather, customer composition and the availability of external records change.
+
+\appendix
+\section{Agricultural feature dependence}
+Figure~\ref{fig:depend} shows selected embedding dimensions from the agricultural prediction model. Each panel relates a dimension's observed value to its contribution to the fitted forecast.
+\widefig{fig13}{.8}{SHAP dependence for selected agricultural embedding features.}{fig:depend}
+\begin{thebibliography}{9}
+\bibitem{ndrc} General Office of the National Development and Reform Commission of China. Notice on organizing electricity purchases by grid enterprises on behalf of users. Document 809, October 2021 (in Chinese).
+\bibitem{fan} S. Fan and R. J. Hyndman. Short-term load forecasting based on a semi-parametric additive model. \emph{IEEE Transactions on Power Systems}, 27, 134--141, 2012.
+\bibitem{taylor} J. W. Taylor and R. Buizza. Using weather ensemble predictions in electricity demand forecasting. \emph{International Journal of Forecasting}, 19, 57--70, 2003.
+\bibitem{bert} J. Devlin, M.-W. Chang, K. Lee and K. Toutanova. BERT: Pre-training of deep bidirectional transformers for language understanding. \emph{NAACL-HLT}, 4171--4186, 2019.
+\bibitem{vit} A. Dosovitskiy et al. An image is worth 16x16 words: Transformers for image recognition at scale. \emph{ICLR}, 2021.
+\bibitem{zeng} A. Zeng, M. Chen, L. Zhang and Q. Xu. Are transformers effective for time series forecasting? \emph{AAAI}, 2023.
+\bibitem{nie} Y. Nie, N. H. Nguyen, P. Sinthong and J. Kalagnanam. A time series is worth 64 words: Long-term forecasting with transformers. \emph{ICLR}, 2023.
+\bibitem{shap} S. M. Lundberg and S.-I. Lee. A unified approach to interpreting model predictions. \emph{NeurIPS}, 2017.
+\end{thebibliography}
+\end{document}
+

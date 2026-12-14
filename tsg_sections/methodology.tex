@@ -1,0 +1,183 @@
+% Source: supplied Word; block indices preserved in migration audit.
+\section{研究方法}
+
+RMPF-Orion 的总体框架如图~\ref{fig:overall} 所示。
+
+\begin{figure*}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figure/tsg_methods/Fig1_Orion_Flow.pdf}
+\caption{RMPF-Orion 代理购电量预测流程。负荷与气象序列、事件公告和气象云图按预测日对齐，模型分别给出居民、农业和代理工商业的基础预测，再按行业修正预测误差。虚线表示训练阶段的窗口加权。}
+\label{fig:overall}
+\end{figure*}
+
+\subsection{基于趋势滤波的代理购电时序异常值处理方法}
+
+代理购电负荷的历史窗口中可能出现短时尖峰或突降。本文采用趋势一致性鲁棒治理模块（Trend Consistency Robust Governance, TCRG）减弱这类波动对预测模型训练的影响。TCRG 先估计各行业在窗口内的 trend，再根据观测值偏离趋势的幅度和位置为整个窗口评分。评分越高，样本权重越小，从而减少该样本的预测误差在训练损失中的贡献。
+
+设实际负荷观测序列为 $\tilde{\mathbf z}=\{\tilde z_1,\ldots,\tilde z_T\}$，trend 为 $\mathbf s=\{s_1,\ldots,s_T\}$。采用二阶趋势滤波估计 $\mathbf s$，得到估计后的 $\mathbf s^*$，如式~\eqref{eq:word1} 所示。
+
+\begin{equation}
+\mathbf s^*=\arg\min_{\mathbf s}\left[\|\tilde{\mathbf z}-\mathbf s\|_1+\lambda\|\mathbf D^{(2)}\mathbf s\|_1\right].
+\label{eq:word1}
+\end{equation}
+
+其中，$\mathbf D^{(2)}$ 是二阶差分算子，正则化参数 $\lambda$ 控制观测拟合与趋势平滑之间的权衡。得到 $\mathbf s^*$ 后，用每天的观测值与 $\mathbf s^*$ 中对应数值之差的绝对值衡量当天的 extent of anomaly，供下一步计算窗口异常评分。
+
+设第 $n$ 个样本的历史窗口为 $[t_1,t_n]$，共 $K$ 天，其中 $t_1=t_n-K+1$ 表示该窗口的起始日期。考虑到近期负荷偏离趋势时，通常比早期负荷偏离趋势时更容易影响预测精度（Cheng 等，2024）\cite{Cheng2024RobustTSF}，本文引入 weighting function $w(k)$，为窗口中从早到晚排列的第 $k$ 个位置赋权。令 $w(1)\leq\cdots\leq w(K)$，使越靠近预测日的位置获得相同或更大的权重。TCRG 用 $w(k)$ 汇总窗口内各位置的 extent of anomaly，得到窗口异常评分 $A_n$。
+
+\begin{subequations}\label{eq:word2}
+\begin{equation}
+A_n=\sum_{k=1}^{K} w(k)\left|\tilde z_{t_n-K+k}-s^*_{t_n-K+k}\right|.
+\end{equation}
+
+由 $A_n$ 计算整个样本的训练权重 $q_n$。
+
+\begin{equation}
+q_n=\exp(-\beta A_n).
+\end{equation}
+\end{subequations}
+
+其中，$\beta>0$ 是控制降权幅度的超参数。异常评分越高，样本权重越小。在预测阶段，$y_n$ 为第 $t_n+1$ 日的实际购电量，$\hat y_n$ 为同日的预测值。为使模型学习日常负荷的变化规律，并减弱短时尖峰或突降对模型参数的影响，训练时用 $q_n$ 加权每个样本的预测误差，并在 $N$ 个样本上取平均。
+
+\begin{equation}
+\mathcal L_{\mathrm{TCRG}}=\frac{1}{N}\sum_{n=1}^{N}q_n\left|\hat y_n-y_n\right|.
+\label{eq:word3}
+\end{equation}
+
+TCRG 的窗口级加权机理如图~\ref{fig:tcrg_detail} 所示。
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figure/tsg_methods/TCRG_Method_With_Preprocessing_Reference_Palette.pdf}
+\caption{TCRG 窗口级加权机理。以连续两个 30 天居民负荷窗口为例，实线为观测负荷，虚线为拟合趋势，阴影表示两者的差距。窗口评分 $A_n$ 越高，样本权重 $q_n$ 越低。}
+\label{fig:tcrg_detail}
+\end{figure}
+
+\subsection{代理购电多模态特征提取与融合}
+
+历史购电量记录了近期的用电变化。气象变量给出温度、湿度等观测值，天气预警和政策公告说明事件的内容及发生时间，气象云图则反映云系的空间分布。先验引导多模态协同预测网络（PMCF-Net）以历史购电量为依据，从文本和云图中选取与各时间片段相关的信息。图~\ref{fig:network} 给出了预测流程，图~\ref{fig:pmcf_encoders} 展示了三类输入的编码过程。
+
+\subsubsection{历史购电量的时序编码}
+
+沿用 A 节的历史窗口，第 $n$ 个样本包含目标行业截至 $t_n$ 日连续 $K$ 天的购电量。记这 $K$ 个观测值组成的向量为 $\mathbf x_n$。为比较不同用电水平下的变化规律，本文采用Reversible Instance Normalization（RevIN），用窗口内的均值 $\mu_n$ 和标准差 $\sigma_n$ 对购电量进行归一化。
+\begin{equation}
+\mathbf u_n=\frac{\mathbf x_n-\mu_n}{\sigma_n+\varepsilon},\qquad
+\mathbf H_n^{\mathrm{ts}}=E_{\mathrm{ts}}(\mathbf u_n).
+\label{eq:word9}
+\end{equation}
+其中，$\varepsilon=10^{-5}$ 用于避免标准差为零时出现除零，$\mathbf u_n$ 为归一化后的购电量序列。时序编码器 $E_{\mathrm{ts}}$ 将序列划分为连续的时间片段，把每个片段映射为固定长度的向量。按时间顺序排列这些向量，得到时序特征矩阵 $\mathbf H_n^{\mathrm{ts}}$。预测后利用同一窗口的均值和标准差将结果还原为购电量。
+
+\subsubsection{气象信息与事件文本编码}
+
+本文按日期将气象记录和事件公告与历史窗口匹配。从 29 项气象变量中选取的气象数据按变量名和数值整理成文本。对于有对应公告的日期，事件文本还提供天气预警、政策调整或社会活动等信息。记第 $n$ 个样本的输入文本序列为 $\mathcal T_n$，用 BERT 根据各词及其前后文提取文本特征~\cite{Devlin2019BERT}。
+\begin{equation}
+\mathbf H_n^{\mathrm{text}}=f_{\mathrm{BERT}}(\mathcal T_n).
+\label{eq:word4}
+\end{equation}
+其中，$f_{\mathrm{BERT}}$ 表示基于 BERT 的文本编码器，$\mathbf H_n^{\mathrm{text}}$ 为输出的文本特征序列。保留多个特征向量，便于不同时间片段分别选取相关的文本信息。
+
+\subsubsection{气象云图编码}
+
+设与第 $n$ 个样本匹配的气象云图为 $\mathbf I_n\in\mathbb R^{H\times W\times C}$，其中 $H$、$W$ 和 $C$ 分别为图像高度、宽度和通道数。将云图划分为边长为 $P$ 个像素、互不重叠的正方形图像块。当 $H$ 和 $W$ 均为 $P$ 的整数倍时，图像块数为 $N_{\mathrm{img}}=HW/P^2$。为保留各图像块在云图中的位置，本文在分块编码后加入位置编码，再利用Vision Transformer（ViT）提取空间特征~\cite{Dosovitskiy2021ViT}。
+\begin{equation}
+\mathbf H_n^{\mathrm{img}}=f_{\mathrm{ViT}}\!\left(E_{\mathrm{img}}(\mathbf I_n)+\mathbf E_{\mathrm{pos}}^{\mathrm{img}}\right).
+\label{eq:word5}
+\end{equation}
+其中，$E_{\mathrm{img}}$ 将云图分块并把各块映射为向量，$\mathbf E_{\mathrm{pos}}^{\mathrm{img}}$ 为各块的位置编码。编码器 $f_{\mathrm{ViT}}$ 根据不同区域之间的关联提取云系覆盖范围和空间分布信息，得到图像特征序列 $\mathbf H_n^{\mathrm{img}}$。
+
+\subsubsection{基于 Cross-Attention 的多模态特征融合}
+
+同一窗口内，不同时间片段对应的天气条件和事件可能不同。为此，模型针对每个时间片段，分别计算各项文本和图像特征的权重。用 $m$ 区分文本和图像，分别记为 $\mathrm{text}$ 和 $\mathrm{img}$。以单个 attention head 为例，记时序特征经过该层的 Self-Attention 更新后的结果为 $\mathbf S_n^m$。由它生成 Query 矩阵 $\mathbf Q_n^m$，由对应模态的特征 $\mathbf H_n^m$ 生成 Key 矩阵 $\mathbf K_n^m$ 和 Value 矩阵 $\mathbf V_n^m$。
+\begin{equation}
+\begin{aligned}
+\mathbf Q_n^m&=\mathbf S_n^m\mathbf W_Q^m,\\
+\mathbf K_n^m&=\mathbf H_n^m\mathbf W_K^m,\qquad
+\mathbf V_n^m=\mathbf H_n^m\mathbf W_V^m.
+\end{aligned}
+\label{eq:word6}
+\end{equation}
+其中，$\mathbf W_Q^m$、$\mathbf W_K^m$ 和 $\mathbf W_V^m$ 是对应的可学习映射矩阵，式中省略偏置项。将 Query 中的每个向量与 Key 中的各向量做点积，得到该时间片段与各项特征的匹配得分。按行对得分进行归一化，再对 Value 中的向量加权求和。
+\begin{equation}
+\mathbf A_n^m=\mathrm{Softmax}\!\left(\frac{\mathbf Q_n^m(\mathbf K_n^m)^\top}{\sqrt{d_k}}\right),\quad
+\mathbf U_n^m=\mathbf A_n^m\mathbf V_n^m.
+\label{eq:word7}
+\end{equation}
+其中，$\top$ 表示转置，$d_k$ 为 Key 中每个向量的维度。除以 $\sqrt{d_k}$ 可减小向量维度对点积大小的影响。注意力矩阵 $\mathbf A_n^m$ 的每行对应一个时间片段，行内权重之和为 1。加权结果矩阵 $\mathbf U_n^m$ 的每行对应一个时间片段。某项权重越大，Value 中对应向量对该行的贡献越大。
+
+两个分支分别合并各 attention head 的输出，经残差连接、归一化和 Feed-Forward Network（FFN）处理，得到与时间片段一一对应的文本特征 $\mathbf C_n^{\mathrm{text}}$ 和图像特征 $\mathbf C_n^{\mathrm{img}}$。将两者逐项相加，得到 $\mathbf B_n$，再更新时序特征。
+\begin{equation}
+\begin{aligned}
+\mathbf B_n&=\mathbf C_n^{\mathrm{text}}+\mathbf C_n^{\mathrm{img}},\\
+\mathbf H_n^{\mathrm{fuse}}&=\mathbf H_n^{\mathrm{ts}}+F(\mathbf B_n).
+\end{aligned}
+\label{eq:word8}
+\end{equation}
+其中，$F$ 由两个全连接层和中间的 SiLU 激活函数组成，训练时在第二层前使用 Dropout。相加后得到的 $\mathbf H_n^{\mathrm{fuse}}$ 保留了各时间片段的购电量特征，并补充了相应的气象和事件信息。
+
+\subsection{周期与趋势原型的构建和加权}
+
+购电量可能在一段时间内反复升降，也可能持续上升或下降。为给预测提供这些变化形态的参考，PMCF-Net 用一组可学习的短序列描述周期和趋势。每条短序列称为一个原型。记原型集合为 $\mathcal P=\{\mathbf p_j\}_{j=1}^{M}$，其中 $M$ 为原型总数，$\mathbf p_j$ 为第 $j$ 个原型，其长度等于一个预测片段所包含的时间点数。训练开始前，模型用周期波形初始化一部分原型，用线性、二次等趋势曲线初始化其余原型。训练过程中，各原型的取值随模型参数一起更新。
+
+同一历史窗口在不同预测位置上所需的参考曲线可能不同。模型按时间顺序对式~\eqref{eq:word8} 中的 $\mathbf B_n$ 进行编码，取最后一个时间位置的输出，加入各预测片段的位置编码，再由解码器和全连接网络为每个片段计算 $M$ 个得分。记第 $r$ 个预测片段对应的第 $j$ 个原型得分为 $s_{n,r,j}$。用 Softmax 将得分转换为权重。
+\begin{equation}
+\alpha_{n,r,j}=\frac{\exp(s_{n,r,j})}{\sum_{i=1}^{M}\exp(s_{n,r,i})}.
+\label{eq:word10}
+\end{equation}
+其中，$i$ 遍历全部原型，$\alpha_{n,r,j}$ 为第 $j$ 个原型在该片段中的权重。各权重之和为 1，得分越高的原型对合成曲线的贡献越大。将各原型按权重逐点相加，得到参考曲线 $\mathbf b_{n,r}$，再对曲线进行标准化。
+\begin{equation}
+\mathbf b_{n,r}=\sum_{j=1}^{M}\alpha_{n,r,j}\mathbf p_j,\qquad
+\mathbf p_{n,r}^{*}=\frac{\mathbf b_{n,r}-\bar b_{n,r}}{\sigma_{n,r}^{b}+\varepsilon}.
+\label{eq:word11}
+\end{equation}
+其中，$\bar b_{n,r}$ 和 $\sigma_{n,r}^{b}$ 分别为该曲线各点的均值和标准差。标准化后的 $\mathbf p_{n,r}^{*}$ 保留了曲线的起伏形态，用作生成预测片段时的初始参考。
+
+\begin{figure*}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figure/tsg_methods/03_PMCF_multimodal_forecasting_TNR.pdf}
+\caption{PMCF-Net 的预测流程。时序特征用于提取相关的文本和云图信息。融合后的特征供解码器使用，周期与趋势原型为生成购电量曲线提供参考。}
+\label{fig:network}
+\end{figure*}
+
+\begin{figure*}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figure/tsg_methods/04_BERT_ViT_encoder_mechanisms_TNR.pdf}
+\caption{三类输入的编码机制。（A）BERT 利用双向上下文编码预警文本。（B）ViT 通过图像块之间的注意力提取云系空间特征。（C）时序编码器按时间顺序编码历史购电量序列，并为 Cross-Attention 提供 Query。}
+\label{fig:pmcf_encoders}
+\end{figure*}
+
+\subsection{居民、农业与代理工商业的分行业购电量预测}
+
+居民用电随气温和生活作息变化，农业用电受灌溉和生产周期影响，代理工商业用电则与工作日安排和生产计划有关。本文对三个行业采用相同的网络结构，分别以各行业的实际购电量为目标训练模型。用 $c$ 表示行业，$\mathrm{res}$、$\mathrm{agr}$ 和 $\mathrm{ind}$ 分别表示居民、农业和代理工商业。
+
+预测解码器以融合特征矩阵 $\mathbf H_n^{\mathrm{fuse}}$ 的最后一行为起点，根据预测位置设置初值，再通过注意力计算利用整个历史窗口的信息，得到各预测片段的特征。采用 Flow Matching 生成预测曲线时，模型在式~\eqref{eq:word11} 的参考曲线上加入高斯噪声，以此为初值，根据解码器输出逐步更新曲线。将各片段按时间顺序拼接，取所需的预测天数，再还原到原始购电量尺度。采用线性预测层时，模型直接将解码器输出映射为各片段的预测值。
+
+以 A 节的次日预测为例，记行业 $c$ 的第 $n$ 个样本在归一化尺度下的次日预测值为 $a_n^{(c)}$。对应的基础购电量预测值为
+\begin{equation}
+\hat y_n^{\mathrm{base},(c)}=\mu_n^{(c)}+(\sigma_n^{(c)}+\varepsilon)a_n^{(c)}.
+\label{eq:word12}
+\end{equation}
+其中，$\mu_n^{(c)}$ 和 $\sigma_n^{(c)}$ 分别为行业 $c$ 在该历史窗口内的购电量均值和标准差。$\hat y_n^{\mathrm{base},(c)}$ 对应第 $t_n+1$ 日，供下一节分行业修正。
+
+\subsection{基于历史预测残差的购电量修正}
+
+当购电量快速上升或下降时，基础预测值可能变化幅度偏小，也可能晚于实际购电量发生变化。本文利用历史样本中实际购电量与基础预测值的差，估计下一次预测需要增加或减少的电量。以下以单个行业为例，省略行业标记 $c$。
+
+设第 $t_n+1$ 日的实际购电量为 $y_n$，基础预测值为 $\hat y_n^{\mathrm{base}}$。将实际值减去基础预测值，得到预测残差 $e_n$。
+\begin{subequations}\label{eq:word13}
+\begin{equation}
+e_n=y_n-\hat y_n^{\mathrm{base}}.
+\end{equation}
+$e_n>0$ 表示模型低估了购电量，$e_n<0$ 表示模型高估了购电量。预测时尚不知道 $y_n$，但可以根据窗口末日的实际购电量 $\tilde z_{t_n}$ 计算模型预计的次日变化量 $\Delta_n$。
+\begin{equation}
+\Delta_n=\hat y_n^{\mathrm{base}}-\tilde z_{t_n}.
+\end{equation}
+将此前各日的购电量滞后值、历史窗口统计量和预测日的日历特征组成向量 $\mathbf r_n$。结合基础预测值和预计变化量，估计预测残差。
+\begin{equation}
+\hat e_n=g_{\theta}(\mathbf r_n,\hat y_n^{\mathrm{base}},\Delta_n).
+\end{equation}
+其中，$g_{\theta}$ 为误差修正模型，$\theta$ 为使用训练集和验证集中的历史样本、以实际残差 $e_n$ 为目标拟合的参数。将估计残差 $\hat e_n$ 加到基础预测值上，得到最终购电量预测值 $\hat y_n$。
+\begin{equation}
+\hat y_n=\hat y_n^{\mathrm{base}}+\hat e_n.
+\end{equation}
+\end{subequations}
+当 $\hat e_n$ 为正时，预测值上调相应的电量。当 $\hat e_n$ 为负时，预测值下调，调整幅度为 $|\hat e_n|$。

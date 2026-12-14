@@ -1,0 +1,59 @@
+%\documentclass[preprint,12pt]{elsarticle}
+\documentclass[5p,times,twocolumn]{elsarticle}
+\newcommand{\zd}[1]{{\color{orange}zd: #1}}
+\newcommand{\su}[1]{{\color{blue}su: #1}}
+
+\usepackage{ctex}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\graphicspath{{./figure/}}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{placeins}
+\journal{Applied Energy}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{RMPF-Orion：面向代理购电量预测的鲁棒多模态特征融合框架}
+
+\author[1]{作者A}
+\author[1]{作者B}
+\author[1]{作者C}
+\address[1]{某某大学某某学院，某某市，邮编}
+
+\input{section/abstract.tex}
+
+\end{frontmatter}
+
+\clearpage
+\noindent\textbf{Highlight:}
+
+\begin{enumerate}[leftmargin=2em,label=\arabic*.]
+    \item 本文提出面向代理购电场景的鲁棒多模态负荷预测框架 RMPF-Orion。
+    \item 本文设计负荷时序数据质量分析与鲁棒治理模块 TCRG，以提升受污染时序数据的可用性。
+    \item 本文构建先验引导多模态协同预测网络 PMCF-Net，实现时序、图像与文本信息的深度融合。
+    \item 本文通过共享主干--行业分支结构实现居民、农业和代理工商业负荷的联合预测。
+    \item 实验结果表明，所提方法在预测精度与稳定性方面均优于对比模型。
+\end{enumerate}
+
+\input{section/introduction.tex}
+%\input{section/relatedworks.tex}
+\input{section/methodology_new}
+\input{section/experiments.tex}
+\input{section/conclusion.tex}
+
+\appendix
+\input{section/appendix.tex}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{reference}
+
+\end{document}

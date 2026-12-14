@@ -1,0 +1,120 @@
+% Source: supplied Word; block indices preserved in migration audit.
+\section{补充分场景预测摘要}
+
+\subsection{农业负荷预测}
+
+作为正文三行业分析的补充摘要，农业场景指标汇总如表~\ref{tab:word8} 所示。农业负荷在 6--8 月整体水平较高，且波动幅度明显增大；相关性分析显示，其与温度类变量呈正相关，与气压、蒸发类变量呈负相关。预测结果显示，该场景下模型取得了较好的精度，MAE、RMSE 和 MAPE 分别为 17.35、32.71 和 12.37\%，表明模型能够较好捕捉农业负荷的整体变化趋势。
+
+\begin{table}[!htbp]
+\caption{农业场景指标汇总}
+\label{tab:word8}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}p{0.27\linewidth}Y@{}}
+\toprule
+指标类别 & 内容 \\
+\midrule
+主要季节特征 & 6--8 月整体水平较高，波动幅度增大 \\
+主要正相关变量 & temp\_max (0.217)，temp\_min (0.215) \\
+主要负相关变量 & pres\_mean (-0.376)，evap\_sum (-0.199) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{居民负荷预测}
+
+作为正文三行业分析的补充摘要，居民场景指标汇总如表~\ref{tab:word9} 所示。居民负荷呈现夏冬双峰特征，冬季整体水平较高，低温时段波动更明显；其与风速均值呈正相关，与最低气温和体感温度等变量呈显著负相关。预测结果表明，该场景下模型具有较好的预测精度，MAE、RMSE 和 MAPE 分别为 138.68、211.39 和 13.31\%，说明模型能够较好反映居民负荷的季节变化规律及总体波动趋势。
+
+\begin{table}[!htbp]
+\caption{居民场景指标汇总}
+\label{tab:word9}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}p{0.27\linewidth}Y@{}}
+\toprule
+指标类别 & 内容 \\
+\midrule
+主要季节特征 & 夏冬双峰特征明显，冬季负荷水平较高，低温波动更明显 \\
+主要正相关变量 & wind\_mean (0.389) \\
+主要负相关变量 & temp\_min (-0.681)，feels\_mean (-0.557) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\section{实验结果的原版图件}
+图~\ref{fig:appendix_original_weather}、\ref{fig:appendix_original_recent} 和
+\ref{fig:appendix_original_forecast} 分别对应正文图~\ref{fig:word7}、\ref{fig:word8}
+和 \ref{fig:word9}，保留原版绘图以便对照。
+
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=0.77\linewidth]{figure/tsg_word/image22.png}
+\caption{三行业主要气象变量的 Pearson 相关性条形图。}
+\label{fig:appendix_original_weather}
+\end{figure*}
+
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=0.77\linewidth]{figure/tsg_word/image23.png}
+\caption{各行业最近 120 个有效日期上的观测值与一步预测值。}
+\label{fig:appendix_original_recent}
+\end{figure*}
+
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=0.77\linewidth]{figure/tsg_word/image24.png}
+\caption{各行业近期历史一步拟合、未来七日点预测及 P10--P90 预测区间。}
+\label{fig:appendix_original_forecast}
+\end{figure*}
+
+\FloatBarrier
+
+\onecolumn
+\section{七日预测的补充诊断}
+
+图~\ref{fig:appendix_forecast_agreement}--\ref{fig:appendix_validation_convergence}
+基于正文图~\ref{fig:word9} 所用的窗口位置权重实验。每次使用起报前 30 天的历史负荷预测后续七日。
+图~\ref{fig:appendix_forecast_agreement} 对比相同观测日期上的第 1 步和第 7 步预测，
+图~\ref{fig:appendix_horizon_error} 汇总各步长的测试误差，
+图~\ref{fig:appendix_validation_convergence} 给出训练过程中验证误差的变化。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figure/experiments/forecast_agreement.pdf}
+\caption{三个行业的真实负荷与第 1 步、第 7 步预测值对照。每行业使用两种步长共同覆盖的 114 个测试日（2025 年 6 月 14 日至 10 月 5 日），采用窗口末七日等权配置，随机种子为 5252。点线为预测值等于真实值的参考线。}
+\label{fig:appendix_forecast_agreement}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figure/experiments/horizon_error.pdf}
+\caption{无加权与窗口末七日等权配置在第 1 至第 7 步的测试 MAE。每个步长使用 120 个测试窗口。折线为三个随机种子的平均值，阴影为其最小值至最大值。}
+\label{fig:appendix_horizon_error}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figure/experiments/validation_convergence.pdf}
+\caption{无加权与窗口末七日等权配置的验证集首步 MAE。每轮取截至该轮的最低验证 MAE。上排采用对数纵轴，展示三个随机种子的中位数与最小值至最大值范围。下排在线性纵轴上放大第 8 至第 30 轮的中位数曲线。}
+\label{fig:appendix_validation_convergence}
+\end{figure}
+
+\FloatBarrier
+\section{TCRG 原版示意图}
+
+图~\ref{fig:appendix_original_tcrg} 展示 TCRG 的原版示意图，对应正文图~\ref{fig:tcrg_detail}。
+
+\begin{figure*}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figure/tsg_methods/02_TCRG_window_weighting_TNR.pdf}
+\caption{TCRG 窗口加权机理的原版示意图。平稳窗口与含尖峰窗口的对比展示了观测值对 trend 的偏离。越接近预测日，相同幅度的偏离在评分中所占权重越高。在预测误差相同时，异常评分较高的窗口对训练损失的贡献较小。}
+\label{fig:appendix_original_tcrg}
+\end{figure*}

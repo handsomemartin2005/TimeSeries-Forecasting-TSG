@@ -1,0 +1,4 @@
+target,scenario,model,N,MAE,RMSE,MAPE(%)
+y_agri,农业,RMPF-Orion,569,39.75086767,61.68272216,19.30440013
+y_proxy_industry,代理工商业,RMPF-Orion,167,57.71545569,74.00514379,6.415885218
+y_resident,居民,RMPF-Orion,569,140.4287314,214.8204396,11.57351611

@@ -1,0 +1,302 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{ndrc2021_market_reform}
+{国家发展改革委},
+  {关于进一步深化燃煤发电上网电价市场化改革的通知（发改价格〔2021〕1439号）},
+  \url{https://www.ndrc.gov.cn/xxgk/zcfb/tz/202110/t20211012_1299461.html} (10
+  2021).
+
+\bibitem{ndrc2021_proxy_purchase}
+{国家发展改革委办公厅},
+  {关于组织开展电网企业代理购电工作有关事项的通知（发改办价格〔2021〕809号）},
+  \url{https://www.ndrc.gov.cn/xxgk/zcfb/tz/202110/t20211026_1300892.html} (10
+  2021).
+
+\bibitem{nea2025_electricity_consumption}
+{国家能源局}, {2024年全社会用电量同比增长6.8\%},
+  \url{https://www.nea.gov.cn/20250120/4f7f249bac714e7693adecac996d742f/c.html}
+  (1 2025).
+
+\bibitem{nea2025_market_report}
+{国家能源局}, {2024年度中国电力市场发展报告}, Tech. rep.,
+  {国家能源局} (7 2025).
+
+\bibitem{cpnn2025_market_stats}
+{中国电力新闻网},
+  \href{https://www.cpnn.com.cn/news/hy/202501/t20250126_1769420.html}{2024年全国电力市场运行情况及代理购电相关数据},
+  accessed: 2026-05-19 (2025).
+\newline\urlprefix\url{https://www.cpnn.com.cn/news/hy/202501/t20250126_1769420.html}
+
+\bibitem{nea2023_bluebook}
+{国家能源局},
+  \href{https://www.nea.gov.cn/download/xxdlxtfzlpsgk.pdf}{新型电力系统发展蓝皮书},
+  accessed: 2026-05-19 (2023).
+\newline\urlprefix\url{https://www.nea.gov.cn/download/xxdlxtfzlpsgk.pdf}
+
+\bibitem{Fan2012LoadForecast}
+S.~Fan, R.~J. Hyndman, Short-term load forecasting based on a semi-parametric
+  additive model, IEEE Transactions on Power Systems 27~(1) (2012) 134--141.
+\newblock \href {https://doi.org/10.1109/TPWRS.2011.2162082}
+  {\path{doi:10.1109/TPWRS.2011.2162082}}.
+
+\bibitem{Pinheiro2023Review}
+M.~G. Pinheiro, et~al., Short-term electricity load forecasting: A systematic
+  review, Applied Energy 330 (2023) 120302.
+\newblock \href {https://doi.org/10.1016/j.apenergy.2022.120302}
+  {\path{doi:10.1016/j.apenergy.2022.120302}}.
+
+\bibitem{Cao2021RobustDGP}
+D.~Cao, et~al., Robust deep gaussian process probabilistic electrical load
+  forecasting method under anomalous conditions, IEEE Transactions on Smart
+  Grid 12~(5) (2021) XXXX--XXXX.
+\newblock \href {https://doi.org/10.1109/TSG.2021.3073458}
+  {\path{doi:10.1109/TSG.2021.3073458}}.
+
+\bibitem{Wang2023Multimodal}
+D.~Wang, J.~Gan, J.~Mao, F.~Chen, L.~Yu,
+  \href{https://doi.org/10.1016/j.energy.2022.126012}{Forecasting power demand
+  in china with a cnn-lstm model including multimodal information}, Energy 263
+  (2023) 126012.
+\newblock \href {https://doi.org/10.1016/j.energy.2022.126012}
+  {\path{doi:10.1016/j.energy.2022.126012}}.
+\newline\urlprefix\url{https://doi.org/10.1016/j.energy.2022.126012}
+
+\bibitem{Baltrusaitis2019Multimodal}
+T.~Baltru{\v{s}}aitis, C.~Ahuja, L.-P. Morency, Multimodal machine learning: A
+  survey and taxonomy, IEEE Transactions on Pattern Analysis and Machine
+  Intelligence 41~(2) (2019) 423--443.
+\newblock \href {https://doi.org/10.1109/TPAMI.2018.2798607}
+  {\path{doi:10.1109/TPAMI.2018.2798607}}.
+
+\bibitem{Hong2016ProbabilisticLoad}
+T.~Hong, S.~Fan, Probabilistic electric load forecasting: A tutorial review,
+  International Journal of Forecasting (2016).
+\newblock \href {https://doi.org/10.1016/j.ijforecast.2015.11.011}
+  {\path{doi:10.1016/j.ijforecast.2015.11.011}}.
+
+\bibitem{Hodge2004OutlierDetection}
+V.~Hodge, J.~Austin, A survey of outlier detection methodologies, Artificial
+  Intelligence Review 22~(2) (2004) 85--126.
+\newblock \href {https://doi.org/10.1023/B:AIRE.0000045502.10941.a9}
+  {\path{doi:10.1023/B:AIRE.0000045502.10941.a9}}.
+
+\bibitem{Yoon2018GAIN}
+J.~Yoon, J.~Jordon, M.~van~der Schaar,
+  \href{https://proceedings.mlr.press/v80/yoon18a.html}{Gain: Missing data
+  imputation using generative adversarial nets}, in: Proceedings of the 35th
+  International Conference on Machine Learning, Vol.~80 of Proceedings of
+  Machine Learning Research, PMLR, 2018, pp. 5689--5698.
+\newline\urlprefix\url{https://proceedings.mlr.press/v80/yoon18a.html}
+
+\bibitem{Ghosh2017RobustLoss}
+A.~Ghosh, H.~Kumar, P.~S. Sastry, Robust loss functions under label noise for
+  deep neural networks, in: Proceedings of the AAAI Conference on Artificial
+  Intelligence, Vol.~31, 2017, pp. 1919--1925.
+\newblock \href {https://doi.org/10.1609/aaai.v31i1.10894}
+  {\path{doi:10.1609/aaai.v31i1.10894}}.
+
+\bibitem{Song2022NoisyLabels}
+H.~Song, M.~Kim, D.~Park, Y.~Shin, J.-G. Lee, Learning from noisy labels with
+  deep neural networks: A survey (2022).
+\newblock \href {http://arxiv.org/abs/2007.08199} {\path{arXiv:2007.08199}},
+  \href {https://doi.org/10.48550/arXiv.2007.08199}
+  {\path{doi:10.48550/arXiv.2007.08199}}.
+
+\bibitem{Cheng2024RobustTSF}
+H.~Cheng, Q.~Wen, Y.~Liu, L.~Sun, Robusttsf: Towards theory and design of
+  robust time series forecasting with anomalies (2024).
+\newblock \href {http://arxiv.org/abs/2402.02032} {\path{arXiv:2402.02032}},
+  \href {https://doi.org/10.48550/arXiv.2402.02032}
+  {\path{doi:10.48550/arXiv.2402.02032}}.
+
+\bibitem{Alfares2002LoadSurvey}
+H.~K. Alfares, M.~Nazeeruddin, Electric load forecasting: Literature survey and
+  classification of methods, International Journal of Systems Science (2002).
+\newblock \href {https://doi.org/10.1080/00207720110067421}
+  {\path{doi:10.1080/00207720110067421}}.
+
+\bibitem{Kuster2017LoadReview}
+C.~Kuster, Y.~Rezgui, M.~Mourshed, Electrical load forecasting models: A
+  critical systematic review, Sustainable Cities and Society 35 (2017)
+  257--270.
+\newblock \href {https://doi.org/10.1016/j.scs.2017.08.009}
+  {\path{doi:10.1016/j.scs.2017.08.009}}.
+
+\bibitem{Hammad2020LoadReview}
+M.~A. Hammad, B.~Jereb, B.~Rosi, D.~Dragan, Methods and models for electric
+  load forecasting: A comprehensive review, Logistics \& Sustainable Transport
+  11~(1) (2020) 51--76.
+\newblock \href {https://doi.org/10.2478/jlst-2020-0004}
+  {\path{doi:10.2478/jlst-2020-0004}}.
+
+\bibitem{Ahmad2014ANN_SVM_LoadForecasting}
+A.~S. Ahmad, M.~Y. Hassan, M.~P. Abdullah, H.~A. Rahman, F.~Hussin,
+  H.~Abdullah, R.~Saidur, A review on applications of ann and svm for building
+  electrical energy consumption forecasting, Renewable and Sustainable Energy
+  Reviews (2014).
+\newblock \href {https://doi.org/10.1016/j.rser.2014.01.069}
+  {\path{doi:10.1016/j.rser.2014.01.069}}.
+
+\bibitem{Oliveira2018BaggingARIMA}
+E.~M. de~Oliveira, F.~L.~C. Oliveira, Forecasting mid-long term electric energy
+  consumption through bagging arima and exponential smoothing methods, Energy
+  (2018).
+\newblock \href {https://doi.org/10.1016/j.energy.2017.12.049}
+  {\path{doi:10.1016/j.energy.2017.12.049}}.
+
+\bibitem{Kong2017LSTM}
+W.~Kong, Z.~Y. Dong, Y.~Jia, D.~Hill, Y.~Xu, Y.~Zhang, Short-term residential
+  load forecasting based on lstm recurrent neural network, IEEE Transactions on
+  Smart Grid (2017).
+\newblock \href {https://doi.org/10.1109/TSG.2017.2753802}
+  {\path{doi:10.1109/TSG.2017.2753802}}.
+
+\bibitem{Lin2022AttentionLSTM}
+J.~Lin, J.~Ma, J.~Zhu, Y.~Cui, Short-term load forecasting based on lstm
+  networks considering attention mechanism, International Journal of Electrical
+  Power \& Energy Systems 137 (2022) 107818.
+\newblock \href {https://doi.org/10.1016/j.ijepes.2021.107818}
+  {\path{doi:10.1016/j.ijepes.2021.107818}}.
+
+\bibitem{Wan2023CNNLSTM}
+A.~Wan, Q.~Chang, K.~AL-Bukhaiti, J.~He, Short-term power load forecasting for
+  combined heat and power using cnn-lstm enhanced by attention mechanism,
+  Energy 282 (2023) 128274.
+\newblock \href {https://doi.org/10.1016/j.energy.2023.128274}
+  {\path{doi:10.1016/j.energy.2023.128274}}.
+
+\bibitem{Niu2022CNNBiGRU}
+D.~Niu, M.~Yu, L.~Sun, T.~Gao, K.~Wang,
+  \href{https://www.sciencedirect.com/science/article/pii/S0306261922002483}{Short-term
+  multi-energy load forecasting for integrated energy systems based on
+  cnn-bigru optimized by attention mechanism}, Applied Energy 313 (2022)
+  118801.
+\newblock \href {https://doi.org/10.1016/j.apenergy.2022.118801}
+  {\path{doi:10.1016/j.apenergy.2022.118801}}.
+\newline\urlprefix\url{https://www.sciencedirect.com/science/article/pii/S0306261922002483}
+
+\bibitem{Ran2023Transformer}
+P.~Ran, K.~Dong, X.~Liu, J.~Wang, Short-term load forecasting based on ceemdan
+  and transformer, Electric Power Systems Research 214 (2023) 108885.
+\newblock \href {https://doi.org/10.1016/j.epsr.2022.108885}
+  {\path{doi:10.1016/j.epsr.2022.108885}}.
+
+\bibitem{Taylor2003WeatherLoad}
+J.~W. Taylor, R.~Buizza, Using weather ensemble predictions in electricity
+  demand forecasting, International Journal of Forecasting 19~(1) (2003)
+  57--70.
+\newblock \href {https://doi.org/10.1016/S0169-2070(01)00123-6}
+  {\path{doi:10.1016/S0169-2070(01)00123-6}}.
+
+\bibitem{Hong2014GEFCom}
+T.~Hong, P.~Pinson, S.~Fan, Global energy forecasting competition 2012,
+  International Journal of Forecasting 30~(2) (2014) 357--363.
+\newblock \href {https://doi.org/10.1016/j.ijforecast.2013.07.001}
+  {\path{doi:10.1016/j.ijforecast.2013.07.001}}.
+
+\bibitem{Glavic2017RLPower}
+M.~Glavic, R.~Fonteneau, D.~Ernst, Reinforcement learning for electric power
+  system decision and control: Past considerations and perspectives,
+  IFAC-PapersOnLine 50~(1) (2017) 6918--6927.
+\newblock \href {https://doi.org/10.1016/j.ifacol.2017.08.1217}
+  {\path{doi:10.1016/j.ifacol.2017.08.1217}}.
+
+\bibitem{Li2017EverythingIsImage}
+L.~Li, K.~Ota, M.~Dong,
+  \href{https://doi.org/10.1109/ISPAN-FCST-ISCC.2017.78}{Everything is image:
+  Cnn-based short-term electrical load forecasting for smart grid}, in: 2017
+  14th International Symposium on Pervasive Systems, Algorithms and Networks \&
+  2017 11th International Conference on Frontier of Computer Science and
+  Technology \& 2017 Third International Symposium of Creative Computing
+  (ISPAN-FCST-ISCC), 2017.
+\newblock \href {https://doi.org/10.1109/ISPAN-FCST-ISCC.2017.78}
+  {\path{doi:10.1109/ISPAN-FCST-ISCC.2017.78}}.
+\newline\urlprefix\url{https://doi.org/10.1109/ISPAN-FCST-ISCC.2017.78}
+
+\bibitem{Bai2024NewsLoad}
+Y.~Bai, S.~Camal, A.~Michiorri, \href{https://arxiv.org/abs/2301.07535}{News
+  and load: A quantitative exploration of natural language processing
+  applications for forecasting day-ahead electricity system demand}, arXiv
+  preprint arXiv:2301.07535Preprint (2024).
+\newblock \href {https://doi.org/10.48550/arXiv.2301.07535}
+  {\path{doi:10.48550/arXiv.2301.07535}}.
+\newline\urlprefix\url{https://arxiv.org/abs/2301.07535}
+
+\bibitem{Khodayar2019STGNN}
+M.~Khodayar, J.~Wang, Spatio-temporal graph deep neural network for short-term
+  wind speed forecasting, IEEE Transactions on Sustainable Energy (2019).
+\newblock \href {https://doi.org/10.1109/TSTE.2018.2844102}
+  {\path{doi:10.1109/TSTE.2018.2844102}}.
+
+\bibitem{Jin2024TimeLLM}
+M.~Jin, et~al., Time-llm: Time series forecasting by reprogramming large
+  language models (2024).
+\newblock \href {http://arxiv.org/abs/2310.01728} {\path{arXiv:2310.01728}},
+  \href {https://doi.org/10.48550/arXiv.2310.01728}
+  {\path{doi:10.48550/arXiv.2310.01728}}.
+
+\bibitem{Jia2024GPT4MTS}
+F.~Jia, K.~Wang, Y.~Zheng, D.~Cao, Y.~Liu, Gpt4mts: Prompt-based large language
+  model for multimodal time-series forecasting, Proceedings of the AAAI
+  Conference on Artificial Intelligence 38~(21) (2024) 23343--23351.
+\newblock \href {https://doi.org/10.1609/aaai.v38i21.30383}
+  {\path{doi:10.1609/aaai.v38i21.30383}}.
+
+\bibitem{Liu2025CALF}
+P.~Liu, H.~Guo, T.~Dai, N.~Li, Calf: Aligning llms for time series forecasting
+  via cross-modal fine-tuning, in: Proceedings of the AAAI Conference on
+  Artificial Intelligence, Vol.~39, 2025, aAAI-25 Technical Track 18.
+
+\bibitem{Liu2025LFLLM}
+G.~Liu, Y.~Bai, K.~Wen, X.~Wang, Y.~Liu, G.~Liang, J.~Zhao, Z.~Y. Dong,
+  \href{https://doi.org/10.36227/techrxiv.170475236.64005369/v1}{Lfllm: A large
+  language model for load forecasting}, TechRxiv (2025).
+\newblock \href {https://doi.org/10.36227/techrxiv.170475236.64005369/v1}
+  {\path{doi:10.36227/techrxiv.170475236.64005369/v1}}.
+\newline\urlprefix\url{https://doi.org/10.36227/techrxiv.170475236.64005369/v1}
+
+\bibitem{Gao2025MMGPT4LF}
+M.~Gao, S.~Zhou, W.~Gu, Z.~Wu, H.~Liu, A.~Zhou, X.~Wang,
+  \href{https://doi.org/10.1016/j.apenergy.2025.125965}{Mmgpt4lf: Leveraging an
+  optimized pre-trained gpt-2 model with multi-modal cross-attention for load
+  forecasting}, Applied Energy 392 (2025) 125965.
+\newblock \href {https://doi.org/10.1016/j.apenergy.2025.125965}
+  {\path{doi:10.1016/j.apenergy.2025.125965}}.
+\newline\urlprefix\url{https://doi.org/10.1016/j.apenergy.2025.125965}
+
+\bibitem{Devlin2019BERT}
+J.~Devlin, M.-W. Chang, K.~Lee, K.~Toutanova, Bert: Pre-training of deep
+  bidirectional transformers for language understanding, in: Proceedings of
+  NAACL-HLT, 2019, pp. 4171--4186.
+\newblock \href {https://doi.org/10.18653/v1/N19-1423}
+  {\path{doi:10.18653/v1/N19-1423}}.
+
+\bibitem{Dosovitskiy2021ViT}
+A.~Dosovitskiy, L.~Beyer, A.~Kolesnikov, D.~Weissenborn, X.~Zhai,
+  T.~Unterthiner, M.~Dehghani, M.~Minderer, G.~Heigold, S.~Gelly, J.~Uszkoreit,
+  N.~Houlsby,
+  \href{https://mlanthology.org/iclr/2021/dosovitskiy2021iclr-image/}{An image
+  is worth 16x16 words: Transformers for image recognition at scale}, in:
+  International Conference on Learning Representations, 2021.
+\newline\urlprefix\url{https://mlanthology.org/iclr/2021/dosovitskiy2021iclr-image/}
+
+\bibitem{Zeng2022DLinear}
+A.~Zeng, M.~Chen, L.~Zhang, Q.~Xu, Are transformers effective for time series
+  forecasting? (2022).
+\newblock \href {http://arxiv.org/abs/2205.13504} {\path{arXiv:2205.13504}},
+  \href {https://doi.org/10.48550/arXiv.2205.13504}
+  {\path{doi:10.48550/arXiv.2205.13504}}.
+
+\bibitem{Nie2023PatchTST}
+Y.~Nie, N.~H. Nguyen, P.~Sinthong, J.~Kalagnanam, A time series is worth 64
+  words: Long-term forecasting with transformers (2023).
+\newblock \href {http://arxiv.org/abs/2211.14730} {\path{arXiv:2211.14730}},
+  \href {https://doi.org/10.48550/arXiv.2211.14730}
+  {\path{doi:10.48550/arXiv.2211.14730}}.
+
+\end{thebibliography}

@@ -1,0 +1,27 @@
+{
+  "mode": "run",
+  "prepared": "C:\\Users\\A\\Desktop\\Applied_Energy\\weight_ablation\\prepared",
+  "output": "weight_ablation\\smoke",
+  "targets": [
+    "y_agri"
+  ],
+  "variants": [
+    "none",
+    "tail7"
+  ],
+  "seeds": [
+    5252
+  ],
+  "epochs": 1,
+  "batch_size": 2,
+  "lr": 2e-05,
+  "max_batches": 2,
+  "device": "cuda",
+  "jobs": 2,
+  "source_hashes": {
+    "C:\\Users\\A\\Desktop\\Applied_Energy\\weight_ablation\\run.py": "d8cdaafd7455b6e8c5e3854d4adc86ea60040374e06ffd52b8fe7de4f0a85525",
+    "C:\\Users\\A\\Desktop\\Applied_Energy\\weight_ablation\\core.py": "aec35ad6807cab46715534aa89961af812a2d64417d3259c303baaf79d996754",
+    "D:\\PyCharmPojects\\Agno_prediction\\teamC_aurora\\aurora\\modeling_aurora.py": "28735e12e1e5af6dd9428776991d0262fb0cf1eeaf237d60f75fc1fa35282bc3",
+    "D:\\PyCharmPojects\\Agno_prediction\\teamC_aurora\\aurora\\weighted_point_loss.py": "6c25f92a40f56a9403ae05e249881318e9af6595267fbf1b6ef65dee7a8e5171"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "folds": {
+    "earlier": [
+      "2024-05-01",
+      "2024-09-01",
+      "2025-01-05",
+      [
+        5252
+      ]
+    ]
+  },
+  "batch": 48,
+  "epochs": 20,
+  "lr": 2e-05,
+  "training_noise_seed": 1009,
+  "test_stress_seeds": [
+    1051,
+    1052,
+    1053,
+    1054,
+    1055
+  ],
+  "data_sha256": "e2e73618fe9e0696953f7bb3e0a250c4bc64213ba95d2bbaa8b6a5bc22378ca3",
+  "aurora_source_sha256": "28735e12e1e5af6dd9428776991d0262fb0cf1eeaf237d60f75fc1fa35282bc3",
+  "retrain_sha256": "b3023f37cc333b4a91069fbbd788952c8cec36a44a29449a2eb4a163e81c1718",
+  "repair_source_sha256": "0408a1a4d5332eaf6cf0b43d268bc5ac6d8070184d24072647dba31c0a8f5e1d",
+  "selection": "mean next-day validation MAE on native and one augmented view",
+  "repair_threshold_calibration": "unaltered training period in each split, shared for both native and synthetic histories"
+}

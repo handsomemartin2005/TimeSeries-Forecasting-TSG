@@ -1,0 +1,48 @@
+\section{补充分场景预测摘要}
+
+\subsection{补充可解释性分析}
+
+图~\ref{fig:shap_dependence} 给出农业场景中高贡献嵌入特征的 SHAP 依赖关系，用于补充正文中的汇总解释结果。该图仅展示特征取值与模型输出之间的关联模式，不构成因果解释。
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.98\linewidth]{multimodal_shap_dependence_grid_top4.png}
+    \caption{农业场景中重要嵌入特征的 SHAP 依赖关系。}
+    \label{fig:shap_dependence}
+\end{figure}
+
+\paragraph{农业负荷预测.} 作为正文三行业分析的补充摘要，农业场景指标汇总如表~\ref{tab:agriculture_metrics} 所示。农业负荷在 6--8 月整体水平较高，且波动幅度明显增大；相关性分析显示，其与温度类变量呈正相关，与气压、蒸发类变量呈负相关。这些统计关联与正文的三行业气象响应讨论一致，但不构成因果解释。预测结果显示，该场景下模型取得了较好的精度，MAE、RMSE 和 MAPE 分别为 17.35、32.71 和 12.37\%，表明模型能够较好捕捉农业负荷的整体变化趋势。
+
+\begin{table}[htbp]
+  \centering
+  \caption{农业场景指标汇总}
+  \label{tab:agriculture_metrics}
+  \small
+  \begin{tabularx}{\linewidth}{p{0.30\linewidth}X}
+    \toprule
+    指标类别 & 内容 \\
+    \midrule
+    主要季节特征 & 6--8 月整体水平较高，波动幅度增大 \\
+    主要正相关变量 & temp\_max (0.217)，temp\_min (0.215) \\
+    主要负相关变量 & pres\_mean (-0.376)，evap\_sum (-0.199) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{居民负荷预测.} 作为正文三行业分析的补充摘要，居民场景指标汇总如表~\ref{tab:residential_metrics} 所示。居民负荷呈现夏冬双峰特征，冬季整体水平较高，低温时段波动更明显；其与风速均值呈正相关，与最低气温和体感温度等变量呈显著负相关。这些结果描述统计关联，与正文中的气象响应分析相互补充，不表示因果影响。预测结果表明，该场景下模型具有较好的预测精度，MAE、RMSE 和 MAPE 分别为 138.68、211.39 和 13.31\%，说明模型能够较好反映居民负荷的季节变化规律及总体波动趋势。
+
+\begin{table}[htbp]
+  \centering
+  \caption{居民场景指标汇总}
+  \label{tab:residential_metrics}
+  \small
+  \begin{tabularx}{\linewidth}{p{0.30\linewidth}X}
+    \toprule
+    指标类别 & 内容 \\
+    \midrule
+    主要季节特征 & 夏冬双峰特征明显，冬季负荷水平较高，低温波动更明显 \\
+    主要正相关变量 & wind\_mean (0.389) \\
+    主要负相关变量 & temp\_min (-0.681)，feels\_mean (-0.557) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

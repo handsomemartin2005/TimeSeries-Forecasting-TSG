@@ -1,0 +1,5 @@
+,,mae,mae,mae,rmse,rmse,rmse,mape,mape,mape,validation_mae,validation_mae,validation_mae
+,,mean,std,count,mean,std,count,mean,std,count,mean,std,count
+target,variant,,,,,,,,,,,,
+y_agri,none,6832700361.905273,,1,58867558343.69877,,1,5802201893.717978,,1,10178041617.886549,,1
+y_agri,tail7,6807152069.893411,,1,58921444760.1907,,1,5800516461.582004,,1,10176021935.054459,,1

@@ -1,0 +1,7 @@
+fold,scenario,subset,mean_paired_mae_delta_pct,pairs_improved,pairs,average_days
+later,native,all,-0.1850649930981028,5,9,120.0
+later,regime,all,0.41179513535692464,19,45,120.0
+later,regime,confirmed_repair_in_history,3.689175968241598,1,3,29.0
+later,spikes,all,-2.460298630591281,25,45,120.0
+later,spikes,confirmed_repair_in_history,-4.62545494151636,28,39,42.07692307692308
+later,spikes,recent_contamination,-3.625276468543286,29,45,49.666666666666664

@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "target": "y_resident",
+  "variant": "none",
+  "seed": 5253,
+  "epochs_budget": 30,
+  "max_batches": 0,
+  "smoke_only": false,
+  "best_epoch": 14,
+  "validation_mae": 108.5455843139994,
+  "test_first_step": {
+    "mae": 412.1034506188264,
+    "rmse": 501.22876705213855,
+    "mape": 30.36138882010929,
+    "mape_valid_count": 120,
+    "count": 120
+  },
+  "test_all_horizons": {
+    "mae": 447.6046762078593,
+    "rmse": 542.5373538584205,
+    "mape": 34.534086899186484,
+    "mape_valid_count": 840,
+    "count": 840
+  },
+  "seconds": 446.22867798805237,
+  "batch_size": 8,
+  "lr": 2e-05,
+  "device": "cuda",
+  "initial_model_sha256": "d0225a733bf4e0f65cbc0bec7e66873f51a3b1fa777d902b0bb5d2d3574dc74e",
+  "test_origin_sha256": "818a8684f810d1d8ac281b440b990548b591316b555bf7f415d166563ae55c50"
+}

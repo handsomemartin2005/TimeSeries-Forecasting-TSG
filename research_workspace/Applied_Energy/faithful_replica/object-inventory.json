@@ -1,0 +1,1490 @@
+{
+  "source": "user reference f2759702",
+  "canvas": [
+    1774,
+    887
+  ],
+  "native_text": [
+    "input_title1",
+    "input_title2",
+    "load_name",
+    "load_lines",
+    "weather_name",
+    "weather_lines",
+    "cloud_name",
+    "event_name",
+    "event_lines",
+    "tcrg_title",
+    "trend_title",
+    "trend_eq",
+    "score_title",
+    "score_eq",
+    "weight_title",
+    "weight_eq",
+    "legend_raw_label",
+    "legend_trend_label",
+    "legend_weight_label",
+    "pmcf_title",
+    "time_title",
+    "text_title",
+    "image_title",
+    "revin_label",
+    "patch_ts_label",
+    "encoder_label",
+    "tokenize_label",
+    "bert_label",
+    "patch_image_label",
+    "vit_label",
+    "Htime",
+    "Htext",
+    "Himg",
+    "fusion_title",
+    "q_label",
+    "k_label",
+    "v_label",
+    "attn_label",
+    "ffn_label",
+    "Hfuse",
+    "prior_title",
+    "bank_title",
+    "bank_ellipsis",
+    "similarity_title",
+    "sim_lhs",
+    "sim_numerator",
+    "sim_denominator",
+    "z_label",
+    "heads_title",
+    "shared_label",
+    "res_head_label",
+    "agr_head_label",
+    "ci_head_label",
+    "residual_title",
+    "ybase_label",
+    "ylag_label",
+    "scal_label",
+    "mlp_label",
+    "delta_label",
+    "yfinal_label",
+    "feedback_title"
+  ],
+  "assets": [
+    {
+      "id": "input_load_chart",
+      "bbox": [
+        20,
+        149,
+        73,
+        67
+      ]
+    },
+    {
+      "id": "input_weather_icon",
+      "bbox": [
+        20,
+        302,
+        61,
+        58
+      ]
+    },
+    {
+      "id": "input_cloud_photo",
+      "bbox": [
+        18,
+        445,
+        75,
+        80
+      ]
+    },
+    {
+      "id": "input_event_document",
+      "bbox": [
+        22,
+        596,
+        67,
+        81
+      ]
+    },
+    {
+      "id": "encoder_ts_chart",
+      "bbox": [
+        266,
+        308,
+        80,
+        60
+      ]
+    },
+    {
+      "id": "encoder_text_document",
+      "bbox": [
+        266,
+        473,
+        79,
+        63
+      ]
+    },
+    {
+      "id": "encoder_cloud_photo",
+      "bbox": [
+        267,
+        642,
+        78,
+        63
+      ]
+    },
+    {
+      "id": "h_text_tensor",
+      "bbox": [
+        626,
+        473,
+        75,
+        59
+      ]
+    },
+    {
+      "id": "h_img_tensor",
+      "bbox": [
+        626,
+        641,
+        75,
+        59
+      ]
+    },
+    {
+      "id": "h_fuse_tensor",
+      "bbox": [
+        1151,
+        371,
+        75,
+        60
+      ]
+    },
+    {
+      "id": "z_tensor",
+      "bbox": [
+        1173,
+        628,
+        75,
+        60
+      ]
+    },
+    {
+      "id": "prototype_top_tensor",
+      "bbox": [
+        780,
+        615,
+        105,
+        47
+      ]
+    },
+    {
+      "id": "prototype_bottom_tensor",
+      "bbox": [
+        780,
+        667,
+        105,
+        42
+      ]
+    },
+    {
+      "id": "tcrg_raw_plot",
+      "bbox": [
+        253,
+        69,
+        171,
+        83
+      ]
+    },
+    {
+      "id": "tcrg_weighted_plot",
+      "bbox": [
+        1326,
+        58,
+        271,
+        103
+      ]
+    },
+    {
+      "id": "output_residents_plot",
+      "bbox": [
+        1615,
+        300,
+        131,
+        58
+      ]
+    },
+    {
+      "id": "output_agriculture_plot",
+      "bbox": [
+        1615,
+        375,
+        131,
+        59
+      ]
+    },
+    {
+      "id": "output_ci_plot",
+      "bbox": [
+        1615,
+        451,
+        131,
+        60
+      ]
+    },
+    {
+      "id": "scoring_cluster",
+      "bbox": [
+        921,
+        78,
+        87,
+        67
+      ]
+    },
+    {
+      "id": "scoring_doodle_left",
+      "bbox": [
+        756,
+        106,
+        35,
+        37
+      ]
+    },
+    {
+      "id": "scoring_doodle_right",
+      "bbox": [
+        865,
+        108,
+        39,
+        31
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "trend_aux",
+      "points": [
+        [
+          578,
+          145
+        ],
+        [
+          578,
+          177
+        ],
+        [
+          340,
+          177
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "raw_aux",
+      "points": [
+        [
+          340,
+          150
+        ],
+        [
+          340,
+          177
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "tcrg_down",
+      "points": [
+        [
+          340,
+          178
+        ],
+        [
+          340,
+          205
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "weight_aux",
+      "points": [
+        [
+          1174,
+          145
+        ],
+        [
+          1174,
+          177
+        ],
+        [
+          1458,
+          177
+        ],
+        [
+          1458,
+          159
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "legend_trend",
+      "points": [
+        [
+          1613,
+          109
+        ],
+        [
+          1651,
+          109
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "rail_top",
+      "points": [
+        [
+          210,
+          110
+        ],
+        [
+          234,
+          110
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "rail_met",
+      "points": [
+        [
+          210,
+          339
+        ],
+        [
+          234,
+          339
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "rail_cloud",
+      "points": [
+        [
+          210,
+          487
+        ],
+        [
+          234,
+          487
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "rail_event",
+      "points": [
+        [
+          210,
+          638
+        ],
+        [
+          234,
+          638
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "raw_trend",
+      "points": [
+        [
+          424,
+          110
+        ],
+        [
+          474,
+          110
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "trend_score",
+      "points": [
+        [
+          680,
+          110
+        ],
+        [
+          730,
+          110
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "score_weight",
+      "points": [
+        [
+          1016,
+          110
+        ],
+        [
+          1066,
+          110
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "weight_plot",
+      "points": [
+        [
+          1275,
+          110
+        ],
+        [
+          1326,
+          110
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "ts_chart_revin",
+      "points": [
+        [
+          345,
+          339
+        ],
+        [
+          356,
+          339
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "revin_patch",
+      "points": [
+        [
+          416,
+          339
+        ],
+        [
+          429,
+          339
+        ]
+      ],
+      "source": "revin",
+      "target": "patch_ts"
+    },
+    {
+      "id": "patch_encoder",
+      "points": [
+        [
+          487,
+          339
+        ],
+        [
+          502,
+          339
+        ]
+      ],
+      "source": "patch_ts",
+      "target": "encoder"
+    },
+    {
+      "id": "encoder_time_tensor",
+      "points": [
+        [
+          604,
+          338
+        ],
+        [
+          625,
+          338
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "token_bert",
+      "points": [
+        [
+          452,
+          503
+        ],
+        [
+          474,
+          503
+        ]
+      ],
+      "source": "tokenize",
+      "target": "bert"
+    },
+    {
+      "id": "bert_tensor",
+      "points": [
+        [
+          599,
+          503
+        ],
+        [
+          625,
+          503
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "patch_vit",
+      "points": [
+        [
+          452,
+          673
+        ],
+        [
+          474,
+          673
+        ]
+      ],
+      "source": "patch_image",
+      "target": "vit"
+    },
+    {
+      "id": "vit_tensor",
+      "points": [
+        [
+          600,
+          673
+        ],
+        [
+          625,
+          673
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "time_to_bus",
+      "points": [
+        [
+          702,
+          338
+        ],
+        [
+          731,
+          338
+        ],
+        [
+          731,
+          400
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "text_to_bus",
+      "points": [
+        [
+          702,
+          503
+        ],
+        [
+          731,
+          503
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "img_to_bus",
+      "points": [
+        [
+          702,
+          673
+        ],
+        [
+          731,
+          673
+        ],
+        [
+          731,
+          400
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "bus_fusion",
+      "points": [
+        [
+          731,
+          400
+        ],
+        [
+          751,
+          400
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "bus_prior_stub",
+      "points": [
+        [
+          731,
+          589
+        ],
+        [
+          750,
+          589
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "qkv_spine",
+      "points": [
+        [
+          783,
+          346
+        ],
+        [
+          783,
+          455
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "into_q",
+      "points": [
+        [
+          783,
+          346
+        ],
+        [
+          800,
+          346
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "into_k",
+      "points": [
+        [
+          783,
+          401
+        ],
+        [
+          800,
+          401
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "into_v",
+      "points": [
+        [
+          783,
+          455
+        ],
+        [
+          800,
+          455
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "q_attn",
+      "points": [
+        [
+          851,
+          346
+        ],
+        [
+          867,
+          346
+        ],
+        [
+          867,
+          383
+        ],
+        [
+          883,
+          383
+        ]
+      ],
+      "source": "q",
+      "target": "attn"
+    },
+    {
+      "id": "k_short",
+      "points": [
+        [
+          851,
+          401
+        ],
+        [
+          864,
+          401
+        ]
+      ],
+      "source": "k",
+      "target": null
+    },
+    {
+      "id": "v_attn",
+      "points": [
+        [
+          851,
+          455
+        ],
+        [
+          867,
+          455
+        ],
+        [
+          867,
+          419
+        ],
+        [
+          883,
+          419
+        ]
+      ],
+      "source": "v",
+      "target": "attn"
+    },
+    {
+      "id": "fusion_plus_h",
+      "points": [
+        [
+          997.2,
+          401
+        ],
+        [
+          1018.8,
+          401
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "fusion_plus_v",
+      "points": [
+        [
+          1008,
+          390.2
+        ],
+        [
+          1008,
+          411.8
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "attn_plus",
+      "points": [
+        [
+          969,
+          401
+        ],
+        [
+          992,
+          401
+        ]
+      ],
+      "source": "attn",
+      "target": "fusion_plus"
+    },
+    {
+      "id": "plus_ffn",
+      "points": [
+        [
+          1024,
+          401
+        ],
+        [
+          1047,
+          401
+        ]
+      ],
+      "source": "fusion_plus",
+      "target": "ffn"
+    },
+    {
+      "id": "ffn_fused",
+      "points": [
+        [
+          1124,
+          401
+        ],
+        [
+          1150,
+          401
+        ]
+      ],
+      "source": "ffn",
+      "target": null
+    },
+    {
+      "id": "fusion_aux",
+      "points": [
+        [
+          1007,
+          355
+        ],
+        [
+          1007,
+          382
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "fused_faint",
+      "points": [
+        [
+          1187,
+          495
+        ],
+        [
+          1187,
+          431
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "fused_prior",
+      "points": [
+        [
+          1187,
+          495
+        ],
+        [
+          1187,
+          504
+        ],
+        [
+          1053,
+          504
+        ],
+        [
+          1053,
+          522
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "fraction",
+      "points": [
+        [
+          966,
+          666
+        ],
+        [
+          1085,
+          666
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "prior_multiply_d1",
+      "points": [
+        [
+          1124.36,
+          649.36
+        ],
+        [
+          1141.64,
+          666.64
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "prior_multiply_d2",
+      "points": [
+        [
+          1141.64,
+          649.36
+        ],
+        [
+          1124.36,
+          666.64
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "bank_sim",
+      "points": [
+        [
+          897,
+          658
+        ],
+        [
+          921,
+          658
+        ]
+      ],
+      "source": "bank",
+      "target": "similarity"
+    },
+    {
+      "id": "sim_mul",
+      "points": [
+        [
+          1096,
+          658
+        ],
+        [
+          1117,
+          658
+        ]
+      ],
+      "source": "similarity",
+      "target": "prior_multiply"
+    },
+    {
+      "id": "mul_z",
+      "points": [
+        [
+          1149,
+          658
+        ],
+        [
+          1171,
+          658
+        ]
+      ],
+      "source": "prior_multiply",
+      "target": null
+    },
+    {
+      "id": "prior_aux",
+      "points": [
+        [
+          1133,
+          620
+        ],
+        [
+          1133,
+          641
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "z_to_shared",
+      "points": [
+        [
+          1247,
+          657
+        ],
+        [
+          1279,
+          657
+        ],
+        [
+          1279,
+          405
+        ],
+        [
+          1305,
+          405
+        ]
+      ],
+      "source": null,
+      "target": "shared"
+    },
+    {
+      "id": "shared_res_aux",
+      "points": [
+        [
+          1389,
+          378
+        ],
+        [
+          1402,
+          378
+        ],
+        [
+          1402,
+          328
+        ]
+      ],
+      "source": "shared",
+      "target": null
+    },
+    {
+      "id": "shared_to_res",
+      "points": [
+        [
+          1402,
+          328
+        ],
+        [
+          1421,
+          328
+        ]
+      ],
+      "source": null,
+      "target": "res_head"
+    },
+    {
+      "id": "shared_to_agr",
+      "points": [
+        [
+          1389,
+          404
+        ],
+        [
+          1421,
+          404
+        ]
+      ],
+      "source": "shared",
+      "target": "agr_head"
+    },
+    {
+      "id": "shared_ci_aux",
+      "points": [
+        [
+          1389,
+          440
+        ],
+        [
+          1402,
+          440
+        ],
+        [
+          1402,
+          480
+        ]
+      ],
+      "source": "shared",
+      "target": null
+    },
+    {
+      "id": "shared_to_ci",
+      "points": [
+        [
+          1402,
+          480
+        ],
+        [
+          1421,
+          480
+        ]
+      ],
+      "source": null,
+      "target": "ci_head"
+    },
+    {
+      "id": "res_to_plot",
+      "points": [
+        [
+          1585,
+          328
+        ],
+        [
+          1613,
+          328
+        ]
+      ],
+      "source": "res_head",
+      "target": null
+    },
+    {
+      "id": "agr_to_plot",
+      "points": [
+        [
+          1585,
+          404
+        ],
+        [
+          1613,
+          404
+        ]
+      ],
+      "source": "agr_head",
+      "target": null
+    },
+    {
+      "id": "ci_to_plot",
+      "points": [
+        [
+          1585,
+          480
+        ],
+        [
+          1613,
+          480
+        ]
+      ],
+      "source": "ci_head",
+      "target": null
+    },
+    {
+      "id": "res_left_bracket",
+      "points": [
+        [
+          1316,
+          616
+        ],
+        [
+          1311,
+          616
+        ],
+        [
+          1311,
+          713
+        ],
+        [
+          1316,
+          713
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "ybase_rail",
+      "points": [
+        [
+          1388,
+          618
+        ],
+        [
+          1401,
+          618
+        ]
+      ],
+      "source": "ybase",
+      "target": null
+    },
+    {
+      "id": "ylag_rail",
+      "points": [
+        [
+          1388,
+          665
+        ],
+        [
+          1401,
+          665
+        ]
+      ],
+      "source": "ylag",
+      "target": null
+    },
+    {
+      "id": "scal_rail",
+      "points": [
+        [
+          1388,
+          712
+        ],
+        [
+          1401,
+          712
+        ]
+      ],
+      "source": "scal",
+      "target": null
+    },
+    {
+      "id": "res_rail",
+      "points": [
+        [
+          1401,
+          618
+        ],
+        [
+          1401,
+          712
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "res_plus1_h",
+      "points": [
+        [
+          1427.56,
+          665
+        ],
+        [
+          1448.44,
+          665
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "res_plus1_v",
+      "points": [
+        [
+          1438,
+          654.56
+        ],
+        [
+          1438,
+          675.44
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "res_plus2_h",
+      "points": [
+        [
+          1644.56,
+          665
+        ],
+        [
+          1665.44,
+          665
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "res_plus2_v",
+      "points": [
+        [
+          1655,
+          654.56
+        ],
+        [
+          1655,
+          675.44
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "rail_to_add",
+      "points": [
+        [
+          1401,
+          665
+        ],
+        [
+          1422,
+          665
+        ]
+      ],
+      "source": null,
+      "target": "res_plus1"
+    },
+    {
+      "id": "add_to_mlp",
+      "points": [
+        [
+          1453,
+          665
+        ],
+        [
+          1477,
+          665
+        ]
+      ],
+      "source": "res_plus1",
+      "target": "mlp"
+    },
+    {
+      "id": "mlp_to_delta",
+      "points": [
+        [
+          1549,
+          665
+        ],
+        [
+          1569,
+          665
+        ]
+      ],
+      "source": "mlp",
+      "target": "delta"
+    },
+    {
+      "id": "delta_to_add",
+      "points": [
+        [
+          1616,
+          665
+        ],
+        [
+          1639,
+          665
+        ]
+      ],
+      "source": "delta",
+      "target": "res_plus2"
+    },
+    {
+      "id": "add_to_final",
+      "points": [
+        [
+          1670,
+          665
+        ],
+        [
+          1695,
+          665
+        ]
+      ],
+      "source": "res_plus2",
+      "target": "yfinal"
+    },
+    {
+      "id": "feedback_up_faint",
+      "points": [
+        [
+          1655,
+          762
+        ],
+        [
+          1655,
+          682
+        ]
+      ],
+      "source": null,
+      "target": null
+    },
+    {
+      "id": "feedback_right",
+      "points": [
+        [
+          1655,
+          762
+        ],
+        [
+          1655,
+          839
+        ],
+        [
+          1278,
+          839
+        ]
+      ],
+      "source": null,
+      "target": "feedback"
+    },
+    {
+      "id": "feedback_left",
+      "points": [
+        [
+          545,
+          839
+        ],
+        [
+          108,
+          839
+        ],
+        [
+          108,
+          744
+        ]
+      ],
+      "source": "feedback",
+      "target": null
+    }
+  ],
+  "native_tensors": [
+    {
+      "group": "native_h_time_tensor",
+      "face_count": 19,
+      "highlight_count": 12,
+      "native_cells": [
+        "native_h_time_tensor_top_r4_c1",
+        "native_h_time_tensor_highlight_r4_c1",
+        "native_h_time_tensor_top_r4_c2",
+        "native_h_time_tensor_highlight_r4_c2",
+        "native_h_time_tensor_top_r4_c3",
+        "native_h_time_tensor_highlight_r4_c3",
+        "native_h_time_tensor_top_r3_c1",
+        "native_h_time_tensor_highlight_r3_c1",
+        "native_h_time_tensor_top_r3_c2",
+        "native_h_time_tensor_highlight_r3_c2",
+        "native_h_time_tensor_top_r3_c3",
+        "native_h_time_tensor_highlight_r3_c3",
+        "native_h_time_tensor_top_r2_c1",
+        "native_h_time_tensor_highlight_r2_c1",
+        "native_h_time_tensor_top_r2_c2",
+        "native_h_time_tensor_highlight_r2_c2",
+        "native_h_time_tensor_top_r2_c3",
+        "native_h_time_tensor_highlight_r2_c3",
+        "native_h_time_tensor_top_r1_c1",
+        "native_h_time_tensor_highlight_r1_c1",
+        "native_h_time_tensor_top_r1_c2",
+        "native_h_time_tensor_highlight_r1_c2",
+        "native_h_time_tensor_top_r1_c3",
+        "native_h_time_tensor_highlight_r1_c3",
+        "native_h_time_tensor_right_r4",
+        "native_h_time_tensor_right_r3",
+        "native_h_time_tensor_right_r2",
+        "native_h_time_tensor_right_r1",
+        "native_h_time_tensor_front_c1",
+        "native_h_time_tensor_front_c2",
+        "native_h_time_tensor_front_c3"
+      ],
+      "color": "blue"
+    }
+  ]
+}

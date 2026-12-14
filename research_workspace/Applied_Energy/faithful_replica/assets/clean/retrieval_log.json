@@ -1,0 +1,32 @@
+[
+  {
+    "key": "flaticon_weather",
+    "url": "https://www.flaticon.com/search?word=partly%20cloudy",
+    "ok": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "key": "weather_svg",
+    "url": "https://raw.githubusercontent.com/basmilius/weather-icons/dev/production/fill/svg/partly-cloudy-day.svg",
+    "ok": true,
+    "bytes": 1579
+  },
+  {
+    "key": "weather_license",
+    "url": "https://raw.githubusercontent.com/basmilius/weather-icons/dev/LICENSE",
+    "ok": true,
+    "bytes": 1072
+  },
+  {
+    "key": "nasa_cloud_search",
+    "url": "https://images-api.nasa.gov/search?q=cumulus%20clouds&media_type=image&page_size=15",
+    "ok": false,
+    "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+  },
+  {
+    "key": "commons_cloud_search",
+    "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=File%3ACumulus%20clouds&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=900&format=json",
+    "ok": true,
+    "bytes": 22482
+  }
+]

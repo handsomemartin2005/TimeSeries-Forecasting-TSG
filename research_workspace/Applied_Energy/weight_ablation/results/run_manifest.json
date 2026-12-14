@@ -1,0 +1,45 @@
+{
+  "mode": "run",
+  "prepared": "C:\\Users\\A\\Desktop\\Applied_Energy\\weight_ablation\\prepared",
+  "output": "C:\\Users\\A\\Desktop\\Applied_Energy\\weight_ablation\\results",
+  "targets": [
+    "y_agri",
+    "y_resident",
+    "y_proxy_industry"
+  ],
+  "variants": [
+    "none",
+    "uniform",
+    "tail7",
+    "tail7_exp",
+    "linear"
+  ],
+  "seeds": [
+    5252,
+    5253,
+    5254
+  ],
+  "epochs": 30,
+  "batch_size": 8,
+  "lr": 2e-05,
+  "max_batches": 0,
+  "device": "cuda",
+  "jobs": 45,
+  "source_hashes": {
+    "C:\\Users\\A\\Desktop\\Applied_Energy\\weight_ablation\\run.py": "d9c1bfd8c9582549effe11f2346fc9d985bac9717e5c77f7bd2d99041a78de5e",
+    "C:\\Users\\A\\Desktop\\Applied_Energy\\weight_ablation\\core.py": "e210b1cee9d3f359f81172b5b06d63917c03a897d0aca4e8487b4e32fcff35ec",
+    "D:\\PyCharmPojects\\Agno_prediction\\teamC_aurora\\aurora\\modeling_aurora.py": "28735e12e1e5af6dd9428776991d0262fb0cf1eeaf237d60f75fc1fa35282bc3",
+    "D:\\PyCharmPojects\\Agno_prediction\\teamC_aurora\\aurora\\weighted_point_loss.py": "6c25f92a40f56a9403ae05e249881318e9af6595267fbf1b6ef65dee7a8e5171"
+  },
+  "data_hashes": {
+    "prepared.npz": "e2e73618fe9e0696953f7bb3e0a250c4bc64213ba95d2bbaa8b6a5bc22378ca3",
+    "context.json": "11e0bef5e8121d36b37670c907ab898591775d6448764fc2eb580f005fc862f9",
+    "protocol.json": "7da7273461f1c7b076643989d58c2bcb2a35de643a2c3ad63459dc96dc8fe5d4"
+  },
+  "runtime": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.4.4",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti"
+  }
+}

@@ -1,0 +1,4 @@
+import xml.etree.ElementTree as ET
+from pathlib import Path
+p=Path(r'C:\Users\A\Desktop\Applied_Energy\RMPF-Orion_exact_html.drawio')
+mx=ET.Element('mxfile',{'host':'app.diagrams.net','version':'26.0.9'}); d=ET.SubElement(mx,'diagram',{'name':'Exact'}); m=ET.SubElement(d,'mxGraphModel',{'page':'1','pageWidth':'1774','pageHeight':'887','grid':'0'}); r=ET.SubElement(m,'root'); ET.SubElement(r,'mxCell',{'id':'0'}); ET.SubElement(r,'mxCell',{'id':'1','parent':'0'}); v='<img src="file:///C:/Users/A/AppData/Local/Temp/codex-clipboard-4442af4b-5a5d-4b25-9753-988bc640d1d9.png" width="1774" height="887" />'; c=ET.SubElement(r,'mxCell',{'id':'img','value':v,'style':'text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;','vertex':'1','parent':'1'}); ET.SubElement(c,'mxGeometry',{'x':'0','y':'0','width':'1774','height':'887','as':'geometry'}); ET.indent(mx,space='  '); p.write_bytes(ET.tostring(mx,encoding='utf-8',xml_declaration=True))

@@ -1,0 +1,9 @@
+{
+  "expected_jobs": 45,
+  "complete_jobs": 45,
+  "missing_jobs": [],
+  "same_test_calendar": true,
+  "all_predictions_finite": true,
+  "evidence_level": "full registered budget",
+  "selection": "macro average validation MAE relative to paired no-weight control; test never used to select"
+}

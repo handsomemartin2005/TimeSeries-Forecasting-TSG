@@ -1,0 +1,421 @@
+date,target,model,y_true,y_pred
+2025-04-14,y_resident,DLinear,684.1317,703.7621157
+2025-04-14,y_resident,Drift,684.1317,689.4705833
+2025-04-14,y_resident,ElasticNet,684.1317,695.3221151
+2025-04-14,y_resident,Exponential smoothing,684.1317,686.9102189
+2025-04-14,y_resident,ExtraTrees,684.1317,694.4238975
+2025-04-14,y_resident,HistGradientBoosting,684.1317,706.6559095
+2025-04-14,y_resident,Moving average,684.1317,688.3835571
+2025-04-14,y_resident,NLinear,684.1317,694.9716299
+2025-04-14,y_resident,Naive-last,684.1317,691.4564
+2025-04-14,y_resident,PatchTST,684.1317,688.6168798
+2025-04-14,y_resident,RMPF-Orion,684.1317,706.2689
+2025-04-14,y_resident,Random Forest,684.1317,710.0214804
+2025-04-14,y_resident,Ridge,684.1317,695.406473
+2025-04-14,y_resident,Seasonal naive,684.1317,703.3713
+2025-04-15,y_resident,DLinear,691.005,691.1265252
+2025-04-15,y_resident,Drift,691.005,683.2866667
+2025-04-15,y_resident,ElasticNet,691.005,683.9951221
+2025-04-15,y_resident,Exponential smoothing,691.005,686.0766632
+2025-04-15,y_resident,ExtraTrees,691.005,687.422118
+2025-04-15,y_resident,HistGradientBoosting,691.005,691.036713
+2025-04-15,y_resident,Moving average,691.005,685.6350429
+2025-04-15,y_resident,NLinear,691.005,682.1839741
+2025-04-15,y_resident,Naive-last,691.005,684.1317
+2025-04-15,y_resident,PatchTST,691.005,690.3126302
+2025-04-15,y_resident,RMPF-Orion,691.005,698.7486
+2025-04-15,y_resident,Random Forest,691.005,694.2056165
+2025-04-15,y_resident,Ridge,691.005,683.9461867
+2025-04-15,y_resident,Seasonal naive,691.005,689.2019
+2025-04-16,y_resident,DLinear,701.469,704.160744
+2025-04-16,y_resident,Drift,701.469,691.0279333
+2025-04-16,y_resident,ElasticNet,701.469,694.5724756
+2025-04-16,y_resident,Exponential smoothing,701.469,687.5551642
+2025-04-16,y_resident,ExtraTrees,701.469,693.9661144
+2025-04-16,y_resident,HistGradientBoosting,701.469,699.667803
+2025-04-16,y_resident,Moving average,701.469,685.8926286
+2025-04-16,y_resident,NLinear,701.469,695.0643996
+2025-04-16,y_resident,Naive-last,701.469,691.005
+2025-04-16,y_resident,PatchTST,701.469,691.3615105
+2025-04-16,y_resident,RMPF-Orion,701.469,691.27734
+2025-04-16,y_resident,Random Forest,701.469,692.7349939
+2025-04-16,y_resident,Ridge,701.469,694.6055119
+2025-04-16,y_resident,Seasonal naive,701.469,690.8674
+2025-04-17,y_resident,DLinear,724.1994,712.4715082
+2025-04-17,y_resident,Drift,724.1994,703.6243167
+2025-04-17,y_resident,ElasticNet,724.1994,700.5613615
+2025-04-17,y_resident,Exponential smoothing,724.1994,691.729315
+2025-04-17,y_resident,ExtraTrees,724.1994,704.9597283
+2025-04-17,y_resident,HistGradientBoosting,724.1994,707.9874891
+2025-04-17,y_resident,Moving average,724.1994,687.4071429
+2025-04-17,y_resident,NLinear,724.1994,703.8169184
+2025-04-17,y_resident,Naive-last,724.1994,701.469
+2025-04-17,y_resident,PatchTST,724.1994,704.9923882
+2025-04-17,y_resident,RMPF-Orion,724.1994,697.28625
+2025-04-17,y_resident,Random Forest,724.1994,708.7482569
+2025-04-17,y_resident,Ridge,724.1994,700.5747192
+2025-04-17,y_resident,Seasonal naive,724.1994,688.5371
+2025-04-18,y_resident,DLinear,705.6566,736.2377857
+2025-04-18,y_resident,Drift,705.6566,729.4899667
+2025-04-18,y_resident,ElasticNet,705.6566,723.7545296
+2025-04-18,y_resident,Exponential smoothing,705.6566,701.4703405
+2025-04-18,y_resident,ExtraTrees,705.6566,740.4344275
+2025-04-18,y_resident,HistGradientBoosting,705.6566,732.5435392
+2025-04-18,y_resident,Moving average,705.6566,692.5017571
+2025-04-18,y_resident,NLinear,705.6566,727.3572703
+2025-04-18,y_resident,Naive-last,705.6566,724.1994
+2025-04-18,y_resident,PatchTST,705.6566,720.3991962
+2025-04-18,y_resident,RMPF-Orion,705.6566,692.1928
+2025-04-18,y_resident,Random Forest,705.6566,733.8672158
+2025-04-18,y_resident,Ridge,705.6566,723.7937301
+2025-04-18,y_resident,Seasonal naive,705.6566,692.456
+2025-04-19,y_resident,DLinear,691.929,713.0929517
+2025-04-19,y_resident,Drift,691.929,712.8002333
+2025-04-19,y_resident,ElasticNet,691.929,703.8529644
+2025-04-19,y_resident,Exponential smoothing,691.929,702.7262183
+2025-04-19,y_resident,ExtraTrees,691.929,713.3399739
+2025-04-19,y_resident,HistGradientBoosting,691.929,702.7950548
+2025-04-19,y_resident,Moving average,691.929,694.3875571
+2025-04-19,y_resident,NLinear,691.929,703.990658
+2025-04-19,y_resident,Naive-last,691.929,705.6566
+2025-04-19,y_resident,PatchTST,691.929,710.7451719
+2025-04-19,y_resident,RMPF-Orion,691.929,693.0233
+2025-04-19,y_resident,Random Forest,691.929,710.9837641
+2025-04-19,y_resident,Ridge,691.929,703.8146505
+2025-04-19,y_resident,Seasonal naive,691.929,662.7948
+2025-04-20,y_resident,DLinear,712.8776,695.5352836
+2025-04-20,y_resident,Drift,712.8776,692.0077667
+2025-04-20,y_resident,ElasticNet,712.8776,686.9591288
+2025-04-20,y_resident,Exponential smoothing,712.8776,699.4870528
+2025-04-20,y_resident,ExtraTrees,712.8776,692.4701418
+2025-04-20,y_resident,HistGradientBoosting,712.8776,698.1444217
+2025-04-20,y_resident,Moving average,712.8776,698.5495857
+2025-04-20,y_resident,NLinear,712.8776,686.5824385
+2025-04-20,y_resident,Naive-last,712.8776,691.929
+2025-04-20,y_resident,PatchTST,712.8776,695.3691967
+2025-04-20,y_resident,RMPF-Orion,712.8776,699.90735
+2025-04-20,y_resident,Random Forest,712.8776,705.5074545
+2025-04-20,y_resident,Ridge,712.8776,686.9310544
+2025-04-20,y_resident,Seasonal naive,712.8776,691.4564
+2025-04-21,y_resident,DLinear,687.9557,720.8959264
+2025-04-21,y_resident,Drift,687.9557,717.6685833
+2025-04-21,y_resident,ElasticNet,687.9557,713.2386774
+2025-04-21,y_resident,Exponential smoothing,687.9557,703.504217
+2025-04-21,y_resident,ExtraTrees,687.9557,715.781051
+2025-04-21,y_resident,HistGradientBoosting,687.9557,717.1766127
+2025-04-21,y_resident,Moving average,687.9557,701.6097571
+2025-04-21,y_resident,NLinear,687.9557,712.1783875
+2025-04-21,y_resident,Naive-last,687.9557,712.8776
+2025-04-21,y_resident,PatchTST,687.9557,709.9557654
+2025-04-21,y_resident,RMPF-Orion,687.9557,695.93243
+2025-04-21,y_resident,Random Forest,687.9557,732.8135898
+2025-04-21,y_resident,Ridge,687.9557,713.2909152
+2025-04-21,y_resident,Seasonal naive,687.9557,684.1317
+2025-04-22,y_resident,DLinear,689.9856,691.0685133
+2025-04-22,y_resident,Drift,689.9856,687.4474833
+2025-04-22,y_resident,ElasticNet,689.9856,684.648974
+2025-04-22,y_resident,Exponential smoothing,689.9856,698.8396619
+2025-04-22,y_resident,ExtraTrees,689.9856,685.6964538
+2025-04-22,y_resident,HistGradientBoosting,689.9856,688.8170935
+2025-04-22,y_resident,Moving average,689.9856,702.1560429
+2025-04-22,y_resident,NLinear,689.9856,682.0865881
+2025-04-22,y_resident,Naive-last,689.9856,687.9557
+2025-04-22,y_resident,PatchTST,689.9856,694.363887
+2025-04-22,y_resident,RMPF-Orion,689.9856,697.74243
+2025-04-22,y_resident,Random Forest,689.9856,702.6533281
+2025-04-22,y_resident,Ridge,689.9856,684.5749707
+2025-04-22,y_resident,Seasonal naive,689.9856,691.005
+2025-04-23,y_resident,DLinear,698.251,700.9952182
+2025-04-23,y_resident,Drift,698.251,688.0717
+2025-04-23,y_resident,ElasticNet,698.251,691.4312946
+2025-04-23,y_resident,Exponential smoothing,698.251,696.1834433
+2025-04-23,y_resident,ExtraTrees,698.251,693.3823542
+2025-04-23,y_resident,HistGradientBoosting,698.251,700.5648274
+2025-04-23,y_resident,Moving average,698.251,702.0104143
+2025-04-23,y_resident,NLinear,698.251,692.3742507
+2025-04-23,y_resident,Naive-last,698.251,689.9856
+2025-04-23,y_resident,PatchTST,698.251,694.2649952
+2025-04-23,y_resident,RMPF-Orion,698.251,693.4656
+2025-04-23,y_resident,Random Forest,698.251,701.5447739
+2025-04-23,y_resident,Ridge,698.251,691.4737101
+2025-04-23,y_resident,Seasonal naive,698.251,701.469
+2025-04-24,y_resident,DLinear,686.4568,705.5188897
+2025-04-24,y_resident,Drift,686.4568,693.9262667
+2025-04-24,y_resident,ElasticNet,686.4568,692.9557
+2025-04-24,y_resident,Exponential smoothing,686.4568,696.8037103
+2025-04-24,y_resident,ExtraTrees,686.4568,698.4629872
+2025-04-24,y_resident,HistGradientBoosting,686.4568,706.5769487
+2025-04-24,y_resident,Moving average,686.4568,701.5507
+2025-04-24,y_resident,NLinear,686.4568,697.3231866
+2025-04-24,y_resident,Naive-last,686.4568,698.251
+2025-04-24,y_resident,PatchTST,686.4568,703.1350931
+2025-04-24,y_resident,RMPF-Orion,686.4568,695.05414
+2025-04-24,y_resident,Random Forest,686.4568,710.2648895
+2025-04-24,y_resident,Ridge,686.4568,692.9506618
+2025-04-24,y_resident,Seasonal naive,686.4568,724.1994
+2025-04-25,y_resident,DLinear,693.6102,692.6285898
+2025-04-25,y_resident,Drift,693.6102,683.2568333
+2025-04-25,y_resident,ElasticNet,693.6102,680.2884419
+2025-04-25,y_resident,Exponential smoothing,693.6102,693.6996372
+2025-04-25,y_resident,ExtraTrees,693.6102,694.9619811
+2025-04-25,y_resident,HistGradientBoosting,693.6102,702.6417282
+2025-04-25,y_resident,Moving average,693.6102,696.1589
+2025-04-25,y_resident,NLinear,693.6102,683.7131685
+2025-04-25,y_resident,Naive-last,693.6102,686.4568
+2025-04-25,y_resident,PatchTST,693.6102,690.4837283
+2025-04-25,y_resident,RMPF-Orion,693.6102,693.67236
+2025-04-25,y_resident,Random Forest,693.6102,705.7304449
+2025-04-25,y_resident,Ridge,693.6102,680.2583089
+2025-04-25,y_resident,Seasonal naive,693.6102,705.6566
+2025-04-26,y_resident,DLinear,713.4611,705.3963734
+2025-04-26,y_resident,Drift,713.4611,693.8904
+2025-04-26,y_resident,ElasticNet,713.4611,693.8584816
+2025-04-26,y_resident,Exponential smoothing,713.4611,693.6728061
+2025-04-26,y_resident,ExtraTrees,713.4611,699.68722
+2025-04-26,y_resident,HistGradientBoosting,713.4611,704.3727249
+2025-04-26,y_resident,Moving average,713.4611,694.4379857
+2025-04-26,y_resident,NLinear,713.4611,696.7087045
+2025-04-26,y_resident,Naive-last,713.4611,693.6102
+2025-04-26,y_resident,PatchTST,713.4611,697.0388541
+2025-04-26,y_resident,RMPF-Orion,713.4611,695.0768
+2025-04-26,y_resident,Random Forest,713.4611,710.3395194
+2025-04-26,y_resident,Ridge,713.4611,693.9094428
+2025-04-26,y_resident,Seasonal naive,713.4611,691.929
+2025-04-27,y_resident,DLinear,694.7916,724.2338587
+2025-04-27,y_resident,Drift,694.7916,713.55835
+2025-04-27,y_resident,ElasticNet,694.7916,714.4467244
+2025-04-27,y_resident,Exponential smoothing,694.7916,699.6092942
+2025-04-27,y_resident,ExtraTrees,694.7916,722.1080622
+2025-04-27,y_resident,HistGradientBoosting,694.7916,722.1993403
+2025-04-27,y_resident,Moving average,694.7916,697.514
+2025-04-27,y_resident,NLinear,694.7916,715.8188705
+2025-04-27,y_resident,Naive-last,694.7916,713.4611
+2025-04-27,y_resident,PatchTST,694.7916,713.9078095
+2025-04-27,y_resident,RMPF-Orion,694.7916,697.71875
+2025-04-27,y_resident,Random Forest,694.7916,735.3922745
+2025-04-27,y_resident,Ridge,694.7916,714.4754047
+2025-04-27,y_resident,Seasonal naive,694.7916,712.8776
+2025-04-28,y_resident,DLinear,690.4979,701.1673779
+2025-04-28,y_resident,Drift,690.4979,695.9309167
+2025-04-28,y_resident,ElasticNet,690.4979,694.7310314
+2025-04-28,y_resident,Exponential smoothing,690.4979,698.163986
+2025-04-28,y_resident,ExtraTrees,690.4979,690.9907375
+2025-04-28,y_resident,HistGradientBoosting,690.4979,695.5834758
+2025-04-28,y_resident,Moving average,690.4979,694.9302857
+2025-04-28,y_resident,NLinear,690.4979,692.1679751
+2025-04-28,y_resident,Naive-last,690.4979,694.7916
+2025-04-28,y_resident,PatchTST,690.4979,700.146911
+2025-04-28,y_resident,RMPF-Orion,690.4979,702.1944
+2025-04-28,y_resident,Random Forest,690.4979,706.8858708
+2025-04-28,y_resident,Ridge,690.4979,694.674228
+2025-04-28,y_resident,Seasonal naive,690.4979,687.9557
+2025-04-29,y_resident,DLinear,702.4033,698.2122256
+2025-04-29,y_resident,Drift,702.4033,690.5832833
+2025-04-29,y_resident,ElasticNet,702.4033,690.7305387
+2025-04-29,y_resident,Exponential smoothing,702.4033,695.8641602
+2025-04-29,y_resident,ExtraTrees,702.4033,688.9425906
+2025-04-29,y_resident,HistGradientBoosting,702.4033,696.6158016
+2025-04-29,y_resident,Moving average,702.4033,695.2934571
+2025-04-29,y_resident,NLinear,702.4033,689.3522736
+2025-04-29,y_resident,Naive-last,702.4033,690.4979
+2025-04-29,y_resident,PatchTST,702.4033,694.1468484
+2025-04-29,y_resident,RMPF-Orion,702.4033,701.7684
+2025-04-29,y_resident,Random Forest,702.4033,700.8434653
+2025-04-29,y_resident,Ridge,702.4033,690.7315812
+2025-04-29,y_resident,Seasonal naive,702.4033,689.9856
+2025-04-30,y_resident,DLinear,696.5183,709.2026224
+2025-04-30,y_resident,Drift,696.5183,703.09535
+2025-04-30,y_resident,ElasticNet,696.5183,699.1220884
+2025-04-30,y_resident,Exponential smoothing,696.5183,697.8259021
+2025-04-30,y_resident,ExtraTrees,696.5183,701.3694472
+2025-04-30,y_resident,HistGradientBoosting,696.5183,705.0260427
+2025-04-30,y_resident,Moving average,696.5183,697.0674143
+2025-04-30,y_resident,NLinear,696.5183,700.5348751
+2025-04-30,y_resident,Naive-last,696.5183,702.4033
+2025-04-30,y_resident,PatchTST,696.5183,702.4148071
+2025-04-30,y_resident,RMPF-Orion,696.5183,700.55115
+2025-04-30,y_resident,Random Forest,696.5183,710.8888353
+2025-04-30,y_resident,Ridge,696.5183,699.13082
+2025-04-30,y_resident,Seasonal naive,696.5183,698.251
+2025-05-01,y_resident,DLinear,724.6464,704.0576309
+2025-05-01,y_resident,Drift,724.6464,698.1952167
+2025-05-01,y_resident,ElasticNet,724.6464,693.5199985
+2025-05-01,y_resident,Exponential smoothing,724.6464,697.4336215
+2025-05-01,y_resident,ExtraTrees,724.6464,708.8045602
+2025-05-01,y_resident,HistGradientBoosting,724.6464,707.264262
+2025-05-01,y_resident,Moving average,724.6464,696.8198857
+2025-05-01,y_resident,NLinear,724.6464,695.0390471
+2025-05-01,y_resident,Naive-last,724.6464,696.5183
+2025-05-01,y_resident,PatchTST,724.6464,698.491374
+2025-05-01,y_resident,RMPF-Orion,724.6464,700.06946
+2025-05-01,y_resident,Random Forest,724.6464,710.4147329
+2025-05-01,y_resident,Ridge,724.6464,693.5081528
+2025-05-01,y_resident,Seasonal naive,724.6464,686.4568
+2025-05-02,y_resident,DLinear,740.5059,741.5141063
+2025-05-02,y_resident,Drift,740.5059,729.8191
+2025-05-02,y_resident,ElasticNet,740.5059,729.2881132
+2025-05-02,y_resident,Exponential smoothing,740.5059,705.597455
+2025-05-02,y_resident,ExtraTrees,740.5059,741.2350586
+2025-05-02,y_resident,HistGradientBoosting,740.5059,737.8678209
+2025-05-02,y_resident,Moving average,740.5059,702.2755429
+2025-05-02,y_resident,NLinear,740.5059,733.0909718
+2025-05-02,y_resident,Naive-last,740.5059,724.6464
+2025-05-02,y_resident,PatchTST,740.5059,724.3414153
+2025-05-02,y_resident,RMPF-Orion,740.5059,700.3152
+2025-05-02,y_resident,Random Forest,740.5059,737.5179177
+2025-05-02,y_resident,Ridge,740.5059,729.390262
+2025-05-02,y_resident,Seasonal naive,740.5059,693.6102
+2025-05-03,y_resident,DLinear,692.4267,752.4902841
+2025-05-03,y_resident,Drift,692.4267,745.0133667
+2025-05-03,y_resident,ElasticNet,692.4267,741.7620287
+2025-05-03,y_resident,Exponential smoothing,692.4267,716.0699885
+2025-05-03,y_resident,ExtraTrees,692.4267,766.2945931
+2025-05-03,y_resident,HistGradientBoosting,692.4267,752.2131839
+2025-05-03,y_resident,Moving average,692.4267,708.9749286
+2025-05-03,y_resident,NLinear,692.4267,744.396287
+2025-05-03,y_resident,Naive-last,692.4267,740.5059
+2025-05-03,y_resident,PatchTST,692.4267,744.8838835
+2025-05-03,y_resident,RMPF-Orion,692.4267,703.83594
+2025-05-03,y_resident,Random Forest,692.4267,769.1296059
+2025-05-03,y_resident,Ridge,692.4267,741.7725051
+2025-05-03,y_resident,Seasonal naive,692.4267,713.4611
+2025-05-04,y_resident,DLinear,695.9504,692.1773804
+2025-05-04,y_resident,Drift,695.9504,692.03255
+2025-05-04,y_resident,ElasticNet,695.9504,685.9784737
+2025-05-04,y_resident,Exponential smoothing,695.9504,708.977002
+2025-05-04,y_resident,ExtraTrees,695.9504,705.5545906
+2025-05-04,y_resident,HistGradientBoosting,695.9504,699.921472
+2025-05-04,y_resident,Moving average,695.9504,705.9700143
+2025-05-04,y_resident,NLinear,695.9504,683.2335703
+2025-05-04,y_resident,Naive-last,695.9504,692.4267
+2025-05-04,y_resident,PatchTST,695.9504,703.2208767
+2025-05-04,y_resident,RMPF-Orion,695.9504,703.5565
+2025-05-04,y_resident,Random Forest,695.9504,708.2732772
+2025-05-04,y_resident,Ridge,695.9504,685.8468559
+2025-05-04,y_resident,Seasonal naive,695.9504,694.7916
+2025-05-05,y_resident,DLinear,715.8008,700.6248059
+2025-05-05,y_resident,Drift,715.8008,696.85915
+2025-05-05,y_resident,ElasticNet,715.8008,694.1120334
+2025-05-05,y_resident,Exponential smoothing,715.8008,705.0690214
+2025-05-05,y_resident,ExtraTrees,715.8008,706.792122
+2025-05-05,y_resident,HistGradientBoosting,715.8008,694.2307374
+2025-05-05,y_resident,Moving average,715.8008,706.1355571
+2025-05-05,y_resident,NLinear,715.8008,691.9182522
+2025-05-05,y_resident,Naive-last,715.8008,695.9504
+2025-05-05,y_resident,PatchTST,715.8008,697.51549
+2025-05-05,y_resident,RMPF-Orion,715.8008,701.88245
+2025-05-05,y_resident,Random Forest,715.8008,705.235732
+2025-05-05,y_resident,Ridge,715.8008,694.1472918
+2025-05-05,y_resident,Seasonal naive,715.8008,690.4979
+2025-05-06,y_resident,DLinear,706.1042,721.4951032
+2025-05-06,y_resident,Drift,706.1042,718.0337167
+2025-05-06,y_resident,ElasticNet,706.1042,714.3544414
+2025-05-06,y_resident,Exponential smoothing,706.1042,708.288555
+2025-05-06,y_resident,ExtraTrees,706.1042,734.1207813
+2025-05-06,y_resident,HistGradientBoosting,706.1042,724.4950713
+2025-05-06,y_resident,Moving average,706.1042,709.7502571
+2025-05-06,y_resident,NLinear,706.1042,713.0410372
+2025-05-06,y_resident,Naive-last,706.1042,715.8008
+2025-05-06,y_resident,PatchTST,706.1042,714.0805369
+2025-05-06,y_resident,RMPF-Orion,706.1042,703.9497
+2025-05-06,y_resident,Random Forest,706.1042,736.6616229
+2025-05-06,y_resident,Ridge,706.1042,714.3769258
+2025-05-06,y_resident,Seasonal naive,706.1042,702.4033
+2025-05-07,y_resident,DLinear,704.5675,716.6715718
+2025-05-07,y_resident,Drift,704.5675,707.70185
+2025-05-07,y_resident,ElasticNet,704.5675,709.2378503
+2025-05-07,y_resident,Exponential smoothing,704.5675,707.6332485
+2025-05-07,y_resident,ExtraTrees,704.5675,715.9182481
+2025-05-07,y_resident,HistGradientBoosting,704.5675,706.5670783
+2025-05-07,y_resident,Moving average,704.5675,710.2789571
+2025-05-07,y_resident,NLinear,704.5675,707.9524283
+2025-05-07,y_resident,Naive-last,704.5675,706.1042
+2025-05-07,y_resident,PatchTST,704.5675,710.5610149
+2025-05-07,y_resident,RMPF-Orion,704.5675,705.5153
+2025-05-07,y_resident,Random Forest,704.5675,713.5824682
+2025-05-07,y_resident,Ridge,704.5675,709.2347221
+2025-05-07,y_resident,Seasonal naive,704.5675,696.5183
+2025-05-08,y_resident,DLinear,699.516,716.4131595
+2025-05-08,y_resident,Drift,699.516,701.2210167
+2025-05-08,y_resident,ElasticNet,699.516,705.3453528
+2025-05-08,y_resident,Exponential smoothing,699.516,706.7135239
+2025-05-08,y_resident,ExtraTrees,699.516,715.8399851
+2025-05-08,y_resident,HistGradientBoosting,699.516,710.1958495
+2025-05-08,y_resident,Moving average,699.516,711.4288429
+2025-05-08,y_resident,NLinear,699.516,708.4584405
+2025-05-08,y_resident,Naive-last,699.516,704.5675
+2025-05-08,y_resident,PatchTST,699.516,713.3374905
+2025-05-08,y_resident,RMPF-Orion,699.516,705.2877
+2025-05-08,y_resident,Random Forest,699.516,713.5632927
+2025-05-08,y_resident,Ridge,699.516,705.3628916
+2025-05-08,y_resident,Seasonal naive,699.516,724.6464
+2025-05-09,y_resident,DLinear,691.3227,702.3072259
+2025-05-09,y_resident,Drift,691.3227,692.68435
+2025-05-09,y_resident,ElasticNet,691.3227,689.8801466
+2025-05-09,y_resident,Exponential smoothing,691.3227,704.5542668
+2025-05-09,y_resident,ExtraTrees,691.3227,708.398378
+2025-05-09,y_resident,HistGradientBoosting,691.3227,708.5679972
+2025-05-09,y_resident,Moving average,691.3227,707.8387857
+2025-05-09,y_resident,NLinear,691.3227,694.1792363
+2025-05-09,y_resident,Naive-last,691.3227,699.516
+2025-05-09,y_resident,PatchTST,691.3227,704.9152447
+2025-05-09,y_resident,RMPF-Orion,691.3227,707.70215
+2025-05-09,y_resident,Random Forest,691.3227,709.1608765
+2025-05-09,y_resident,Ridge,691.3227,689.8285941
+2025-05-09,y_resident,Seasonal naive,691.3227,740.5059
+2025-05-10,y_resident,DLinear,689.7024,696.3334537
+2025-05-10,y_resident,Drift,689.7024,691.1387
+2025-05-10,y_resident,ElasticNet,689.7024,685.9724829
+2025-05-10,y_resident,Exponential smoothing,689.7024,700.5847967
+2025-05-10,y_resident,ExtraTrees,689.7024,699.7560076
+2025-05-10,y_resident,HistGradientBoosting,689.7024,705.6890779
+2025-05-10,y_resident,Moving average,689.7024,700.8126143
+2025-05-10,y_resident,NLinear,689.7024,687.3874713
+2025-05-10,y_resident,Naive-last,689.7024,691.3227
+2025-05-10,y_resident,PatchTST,689.7024,693.5510288
+2025-05-10,y_resident,RMPF-Orion,689.7024,706.79065
+2025-05-10,y_resident,Random Forest,689.7024,705.4127781
+2025-05-10,y_resident,Ridge,689.7024,685.9671526
+2025-05-10,y_resident,Seasonal naive,689.7024,692.4267
+2025-05-11,y_resident,DLinear,713.0467,697.8318154
+2025-05-11,y_resident,Drift,713.0467,688.6610667
+2025-05-11,y_resident,ElasticNet,713.0467,689.4929008
+2025-05-11,y_resident,Exponential smoothing,713.0467,697.3200777
+2025-05-11,y_resident,ExtraTrees,713.0467,698.8606765
+2025-05-11,y_resident,HistGradientBoosting,713.0467,695.9028898
+2025-05-11,y_resident,Moving average,713.0467,700.4234286
+2025-05-11,y_resident,NLinear,713.0467,689.1465657
+2025-05-11,y_resident,Naive-last,713.0467,689.7024
+2025-05-11,y_resident,PatchTST,713.0467,694.1415656
+2025-05-11,y_resident,RMPF-Orion,713.0467,705.56537
+2025-05-11,y_resident,Random Forest,713.0467,703.3144786
+2025-05-11,y_resident,Ridge,713.0467,689.5126905
+2025-05-11,y_resident,Seasonal naive,713.0467,695.9504
+2025-05-12,y_resident,DLinear,729.9372,725.7112867
+2025-05-12,y_resident,Drift,729.9372,712.5876833
+2025-05-12,y_resident,ElasticNet,729.9372,717.9538111
+2025-05-12,y_resident,Exponential smoothing,729.9372,702.0380644
+2025-05-12,y_resident,ExtraTrees,729.9372,724.8698602
+2025-05-12,y_resident,HistGradientBoosting,729.9372,720.1222302
+2025-05-12,y_resident,Moving average,729.9372,702.8657571
+2025-05-12,y_resident,NLinear,729.9372,717.3972887
+2025-05-12,y_resident,Naive-last,729.9372,713.0467
+2025-05-12,y_resident,PatchTST,729.9372,713.239907
+2025-05-12,y_resident,RMPF-Orion,729.9372,702.8534
+2025-05-12,y_resident,Random Forest,729.9372,734.8493896
+2025-05-12,y_resident,Ridge,729.9372,718.0085328
+2025-05-12,y_resident,Seasonal naive,729.9372,715.8008
+2025-05-13,y_resident,DLinear,757.8162,744.2340264
+2025-05-13,y_resident,Drift,757.8162,733.9093667
+2025-05-13,y_resident,ElasticNet,757.8162,737.2786633
+2025-05-13,y_resident,Exponential smoothing,757.8162,710.4078051
+2025-05-13,y_resident,ExtraTrees,757.8162,741.4749461
+2025-05-13,y_resident,HistGradientBoosting,757.8162,734.1731689
+2025-05-13,y_resident,Moving average,757.8162,704.8852429
+2025-05-13,y_resident,NLinear,757.8162,735.9321739
+2025-05-13,y_resident,Naive-last,757.8162,729.9372
+2025-05-13,y_resident,PatchTST,757.8162,732.8898802
+2025-05-13,y_resident,RMPF-Orion,757.8162,708.57623
+2025-05-13,y_resident,Random Forest,757.8162,740.0402242
+2025-05-13,y_resident,Ridge,757.8162,737.3041909
+2025-05-13,y_resident,Seasonal naive,757.8162,706.1042
